@@ -1,6 +1,5 @@
 import emitter from 'tiny-emitter/instance';
 import services from './services/index.js';
-import { useIconsStore } from '@/pinia/icons';
 
  /* wwFront:start */
 // eslint-disable-next-line no-undef
@@ -16,15 +15,29 @@ const LIBRARY_BORDERS = typeof {} === 'undefined' ? {} : {};
 /* wwFront:end */
 
 import { computed, reactive } from 'vue';
-import { useBackTableViewsStore } from '@/pinia/backTableViews.js';
-import { useBackAuthStore } from '@/pinia/backAuth.js';
+
 import { getRuntimeEnvironment } from '@/helpers/frontEnv.js';
-import { useEnvVariablesStore } from '@/pinia/envVariables.js';
+
 import { createEnvironmentVariablesContext } from './services/environmentVariables';
+import { createStoreRegistry } from '@/pinia/storeRegistry';
+import { disposePinia } from 'pinia';
 
 let runtimeActivationError;
 
 export default {
+    /** @type {import('@/pinia/storeRegistry').StoreRegistry} */
+    store: undefined,
+    /** @internal Install native store references for this application instance. */
+    initializeStores(pinia) {
+        this.$pinia = pinia;
+        this.store = createStoreRegistry(pinia);
+    },
+    /** @internal Dispose the runtime after its pending operations have completed. */
+    disposeStores() {
+         if (this.$pinia) disposePinia(this.$pinia);
+        this.$pinia = undefined;
+        this.store = undefined;
+    },
     ...services,
      $on(event, fn) {
         emitter.on(event, fn);
@@ -83,16 +96,31 @@ export default {
         }
     },
      // TODO: Verify with Alexis, still uses wwImageMultiLang
-    getResponsiveStyleProp({ store, style, uid, states = [], prop }) {
-        store = store || wwLib.getFrontWindow().wwLib.$store;
+    /** @PUBLIC_API The active responsive breakpoint name. */
+    get currentBreakpoint() {
+        return wwLib.store.front.activeScreenSize;
+    },
+    /** @PUBLIC_API Reactive breakpoint definitions. */
+    get breakpoints() {
+        return wwLib.store.front.screenSizes;
+    },
+    /** @PUBLIC_API Historical method retained for distributed components. */
+    getCurrentBreakpoint() {
+        return wwLib.currentBreakpoint;
+    },
+    /** @PUBLIC_API Reactive definitions of the project's responsive breakpoints. */
+    getBreakpoints() {
+        return wwLib.breakpoints;
+    },
+    getResponsiveStyleProp({ style, uid, states = [], prop }) {
         if (!style && uid) {
-            const wwObject = this.$store.getters['websiteData/getWwObjects'][uid];
+            const wwObject = wwLib.store.websiteData.wwObjects[uid];
             if (!wwObject) return '';
             style = (wwObject._state || {}).style || {};
         }
 
-        const screenSizes = store.getters['front/getScreenSizes'];
-        const screenSize = store.getters['front/getScreenSize'];
+        const screenSizes = wwLib.store.front.screenSizes;
+        const screenSize = wwLib.store.front.activeScreenSize;
 
         let value = '';
 
@@ -119,7 +147,7 @@ export default {
     },
     globalContext: reactive({
         auth: computed(() => {
-            const backAuthStore = useBackAuthStore(wwLib.$pinia);
+            const backAuthStore = wwLib.store.backAuth;
             return {
                 user: backAuthStore.user,
                 session: backAuthStore.session,
@@ -127,35 +155,35 @@ export default {
             };
         }),
         env: computed(() => {
-            const envVariablesStore = useEnvVariablesStore(wwLib.$pinia);
+            const envVariablesStore = wwLib.store.envVariables;
             let env = wwLib.getEnvironment();
             if (env === 'preview') env = 'production';
             return createEnvironmentVariablesContext(Object.values(envVariablesStore.values), env);
         }),
         tableViews: computed(() => {
-            const backTableViewsStore = useBackTableViewsStore(wwLib.$pinia);
+            const backTableViewsStore = wwLib.store.backTableViews;
             return backTableViewsStore?.data;
         }),
         page: computed(() => {
-            const page = wwLib.$store.getters['websiteData/getPage'];
+            const page = wwLib.store.websiteData.page;
             if (!page) return {};
             else if (!page.cmsDataSetPath) return { ...pageSanitizer(page) };
-            return { ...pageSanitizer(page), data: wwLib.$store.getters['data/getPageCollectionData'] };
+            return { ...pageSanitizer(page), data: wwLib.store.data.pageCollectionData };
         }),
         pageParameters: computed(() => {
-            const pageParameters = Object.values(wwLib.$store.getters['data/getPageParameterVariables']);
+            const pageParameters = Object.values(wwLib.store.data.pageParameterVariables);
             const pageParametersValueMap = {};
             for (const pageParameter of pageParameters) pageParametersValueMap[pageParameter.id] = pageParameter.value;
             return pageParametersValueMap;
         }),
         pages: computed(() => {
-            const pages = wwLib.$store.getters['websiteData/getPages'];
+            const pages = wwLib.store.websiteData.pages;
             const pagesValueMap = {};
             for (const page of pages) pagesValueMap[page.id] = pageSanitizer(page);
             return pagesValueMap;
         }),
         colors: computed(() => {
-            const theme = wwLib.$store.getters['front/getTheme'];
+            const theme = wwLib.store.front.resolvedTheme;
              /* wwFront:start */
             // eslint-disable-next-line no-unreachable, no-undef
             return theme === 'dark' ? {"315b05a1-d2af-4851-983b-8d4ddf8a52e7":"#FAF6F0","c1c56595-ac2d-4b23-b6f0-9b7cf00eba61":"#141F19","db6d4bee-90d7-4881-b22d-8508b1aebb60":"#C6A15B","0c5a7c76-85fc-45c1-834b-efb389531afe":"rgba(30, 45, 36, 0.62)","f295952a-64f5-44fa-b479-b6d5dded0491":"#F9F6F0","42bfba74-51e0-423f-a331-321dcf7b239d":"#C49A5A","19f0000b-adbe-421b-bee3-42fff536a9ad":"rgba(30, 45, 36, 0.1)","64598b93-2ca3-4422-8f2a-a13bd10bda1c":"#1E2D24","9f36b9b1-179d-47e1-acff-e047404f7edb":"#7B8E7A","f1e2372f-d217-490a-bdd6-a427ffb13a3a":"rgba(30, 45, 36, 0.08)"} : {"315b05a1-d2af-4851-983b-8d4ddf8a52e7":"#FAF6F0","c1c56595-ac2d-4b23-b6f0-9b7cf00eba61":"#141F19","db6d4bee-90d7-4881-b22d-8508b1aebb60":"#C6A15B","0c5a7c76-85fc-45c1-834b-efb389531afe":"rgba(44, 44, 44, 0.62)","f295952a-64f5-44fa-b479-b6d5dded0491":"#F9F6F0","42bfba74-51e0-423f-a331-321dcf7b239d":"#C49A5A","19f0000b-adbe-421b-bee3-42fff536a9ad":"rgba(44, 44, 44, 0.1)","64598b93-2ca3-4422-8f2a-a13bd10bda1c":"#1E2D24","9f36b9b1-179d-47e1-acff-e047404f7edb":"#7B8E7A","f1e2372f-d217-490a-bdd6-a427ffb13a3a":"rgba(30, 45, 36, 0.08)"};
@@ -199,9 +227,9 @@ export default {
                 query: currentQueries,
                 domain: window.location.hostname,
                 baseUrl: window.location.origin,
-                breakpoint: wwLib.$store.getters['front/getScreenSize'],
+                breakpoint: wwLib.store.front.activeScreenSize,
                 environment: wwLib.getEnvironment(),
-                theme: wwLib.$store.getters['front/getTheme'],
+                theme: wwLib.store.front.resolvedTheme,
             };
         }),
         pwa: services.pwaStore.pwa,
@@ -210,13 +238,13 @@ export default {
     }),
 
     pageData: computed(() => {
-        const lang = wwLib.$store.getters['front/getLang'];
-        const cmsDataSetPath = wwLib.$store.getters['websiteData/getPage'].cmsDataSetPath;
+        const lang = wwLib.store.front.lang;
+        const cmsDataSetPath = wwLib.store.websiteData.page.cmsDataSetPath;
         if (!cmsDataSetPath) {
             return { lang };
         }
 
-        return { lang, data: wwLib.$store.getters['data/getPageCollectionData'] };
+        return { lang, data: wwLib.store.data.pageCollectionData };
     }),
 
     getEnvironment() {
@@ -391,7 +419,7 @@ export default {
      * @PUBLIC_API
      */
     useIcons() {
-        const store = useIconsStore();
+        const store = wwLib.store.icons;
         return {
             getIcon: store.getIcon,
         };
@@ -424,7 +452,7 @@ function pageSanitizer(page) {
         delete section.__typename;
     }
 
-    const lang = wwLib.$store.getters['front/getLang'];
+    const lang = wwLib.store.front.lang;
     if (_page.paths) _page.path = _page.paths[lang] || _page.paths.default;
     else _page.path = null;
 

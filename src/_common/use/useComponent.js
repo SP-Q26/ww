@@ -1,5 +1,16 @@
 import { get } from 'lodash-es';
-import { computed, reactive, inject, provide, watch, ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import {
+    computed,
+    reactive,
+    inject,
+    provide,
+    watch,
+    ref,
+    onMounted,
+    onBeforeUnmount,
+    onScopeDispose,
+    nextTick,
+} from 'vue';
 
 import { getComponentConfiguration, getDisplayValue } from '@/_common/helpers/component/component.js';
 import { STYLE_CONFIGURATION, STATE_CONFIGURATION } from '@/_common/helpers/configuration/configurationCommon.js';
@@ -13,7 +24,7 @@ import {
     resolveLibraryComponentRawLayoutValue,
 } from '@/_common/helpers/component/libraryComponentRendering';
 import { lazySet } from '@/_common/helpers/reactivity.js';
-import { usePopupStore } from '@/pinia/popup';
+
 import { scheduleRuntimeLifecycle } from '@/_front/rendering/runtimeLifecycleScheduler';
 
 export function useComponentData({
@@ -25,6 +36,10 @@ export function useComponentData({
     libraryComponentDataRef,
     wwProps = {},
  }) {
+    const websiteData = wwLib.store.websiteData;
+    // Cache registry reads in this render path while tracking registry replacement.
+    const wwObjects = computed(() => websiteData.wwObjects);
+    const sections = computed(() => websiteData.sections);
     let content = {};
     let rawContent = {};
     let sidepanelContent = reactive({
@@ -34,17 +49,17 @@ export function useComponentData({
     let rawState = {};
     let state = {};
 
-    const popupsStore = usePopupStore();
+    const popupsStore = wwLib.store.popups;
 
  
     const configuration = getComponentConfiguration(type, uid);
     const component = computed(() => {
         if (type === 'section') {
-            return wwLib.$store.getters['websiteData/getSections'][uid];
+            return sections.value[uid];
         } else if (uid.startsWith('popup-')) {
             return popupsStore.instances[uid];
         } else {
-            return wwLib.$store.getters['websiteData/getWwObjects'][uid];
+            return wwObjects.value[uid];
         }
     });
     const layers = inject('_wwLibraryComponentLayers', {});
@@ -396,11 +411,15 @@ export function useLibraryComponentWorkflow({ baseUid, componentIdentifier, isRu
             executeLibraryComponentWorkflow: () => undefined,
         };
     }
+    const librariesStore = wwLib.store.libraries;
 
-    function triggerEvent(name, event = {}, property) {
-        const workflows = Object.values(
-            wwLib.$store.getters['libraries/getComponents'][baseUid]?.inner?.workflows || {}
-        ).filter(({ trigger, triggerProperty }) => trigger === name && (!property || property === triggerProperty));
+    function triggerEvent(name, event = {}, property, { initial = false } = {}) {
+        const workflows = Object.values(librariesStore.components[baseUid]?.inner?.workflows || {}).filter(
+            ({ trigger, triggerProperty, triggerOnMount }) =>
+                trigger === name &&
+                (!property || property === triggerProperty) &&
+                !(initial && !(triggerOnMount ?? name === '_wwOnPropertyChange'))
+        );
         // Launch all workflows in parallel
         workflows.forEach(workflow => {
             executeWorkflow(workflow, {
@@ -416,7 +435,7 @@ export function useLibraryComponentWorkflow({ baseUid, componentIdentifier, isRu
     }
 
     function executeLibraryComponentWorkflow(workflowId, parameters, { parentExecutionId } = {}) {
-        const workflow = wwLib.$store.getters['libraries/getComponents'][baseUid]?.inner?.workflows?.[workflowId];
+        const workflow = librariesStore.components[baseUid]?.inner?.workflows?.[workflowId];
         if (!workflow) {
             console.error(`Workflow with id ${workflowId} not found`);
             return;
@@ -432,27 +451,48 @@ export function useLibraryComponentWorkflow({ baseUid, componentIdentifier, isRu
         });
     }
 
-    let propertiesToWatch;
-     /* wwFront:start */
-    propertiesToWatch = [
-        ...new Set(
-            Object.values(wwLib.$store.getters['libraries/getComponents'][baseUid]?.inner?.workflows || {})
-                .filter(({ trigger }) => trigger === '_wwOnPropertyChange')
-                .map(({ triggerProperty }) => triggerProperty)
-        ),
-    ];
-    /* wwFront:end */
+    // Property change keeps its legacy immediate behavior. Internal variable change only runs on
+    // creation when explicitly requested; deep watches also observe array/object mutations.
+    function watchTriggerProperties(trigger, getWatchedValue, watchOptions) {
+        const watchers = new Map();
+        onScopeDispose(() => {
+            for (const stop of watchers.values()) stop();
+            watchers.clear();
+        });
+        let propertiesToWatch;
+         /* wwFront:start */
+        propertiesToWatch = [
+            ...new Set(
+                Object.values(librariesStore.components[baseUid]?.inner?.workflows || {})
+                    .filter(workflow => workflow.trigger === trigger && workflow.triggerProperty)
+                    .map(({ triggerProperty }) => triggerProperty)
+            ),
+        ];
+        /* wwFront:end */
 
-             for (const property of propertiesToWatch) {
-                 const unwatch = watch(
-                    () => context?.component?.props?.[property],
-                    (newValue, oldValue) => {
-                        triggerEvent('_wwOnPropertyChange', { newValue, oldValue }, property);
-                    },
-                    { immediate: true }
-                );
-             }
- 
+                 for (const property of propertiesToWatch) {
+                    if (watchers.has(property)) continue;
+                    let initial = true;
+                    const unwatch = watch(
+                        () => getWatchedValue(property),
+                        (newValue, oldValue) => {
+                            triggerEvent(trigger, { newValue, oldValue }, property, { initial });
+                            initial = false;
+                        },
+                        watchOptions
+                    );
+                    watchers.set(property, unwatch);
+                }
+     }
+
+    watchTriggerProperties('_wwOnPropertyChange', property => context?.component?.props?.[property], {
+        immediate: true,
+    });
+    watchTriggerProperties('_wwOnVariableChange', property => context?.component?.variables?.[property], {
+        immediate: true,
+        deep: true,
+    });
+
     return { triggerLibraryComponentEvent: triggerEvent, executeLibraryComponentWorkflow };
 }
 

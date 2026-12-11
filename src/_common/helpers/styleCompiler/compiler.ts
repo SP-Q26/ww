@@ -19,6 +19,7 @@ import {
     splitLegacyCssPriority,
 } from './serialization';
 import { createStyleEffectScope } from './scope';
+import { resolveCssValueAssetUrls } from './valueNormalization';
 import { getStateRuleSelectors, getUniqueStates } from './states';
 import {
     createStyleTargetDescriptors,
@@ -63,6 +64,7 @@ import type {
 } from './types';
 import {
     STATIC_STYLE_RUNTIME,
+    STYLE_DEFAULT_LAYER,
     STYLE_LAYOUT_OVERRIDE_LAYER,
     STYLE_LIBRARY_LAYER_ORDER,
     STYLE_RULE_GROUP_LAYERS,
@@ -545,7 +547,11 @@ class StyleCompilerImpl implements StyleCompiler {
             return;
         }
 
-        const { value, priority } = splitLegacyCssPriority(cssProperty, cssValue);
+        const split = splitLegacyCssPriority(cssProperty, cssValue);
+        const value = split.value;
+        const priority: StyleDeclarationPriority = declaration.important ? 'important' : split.priority;
+        // Dynamic references are matched below against the unresolved text they were stringified into.
+        const emittedValue = resolveCssValueAssetUrls(value, input.assetBaseUrl, input.copiedAssetBaseUrl);
         if (
             atomicContext &&
             shouldEmitAtomicDefault({
@@ -559,11 +565,11 @@ class StyleCompilerImpl implements StyleCompiler {
                 container: atomicContext.container,
             })
         ) {
-            atomicContext.declarations.set(cssProperty, { property: cssProperty, value, priority });
+            atomicContext.declarations.set(cssProperty, { property: cssProperty, value: emittedValue, priority });
             return;
         }
 
-        const accepted = getRule(ruleTarget).style.setProperty(cssProperty, value, priority);
+        const accepted = getRule(ruleTarget).style.setProperty(cssProperty, emittedValue, priority);
         if (accepted === false) {
             addSerializationDiagnostic(
                 input,
@@ -820,6 +826,10 @@ function cachePropertyTreeReads(tree: StylePropertyTreeReader): StylePropertyTre
  */
 function createGeneratedLayerContainers(stylesheet: StyleCompilerInput['stylesheet']) {
     const declarationLayerContainers = new Map<StyleSurfaceLayerContainerKey, StyleDeclarationLayerContainers>();
+    // Atomic component defaults live below the user CSS rules (`STYLE_DEFAULT_LAYER`), one sublayer per group.
+    const defaultLayer = stylesheet.atomicClass
+        ? stylesheet.insertRule({ kind: 'layer', key: 'default', name: STYLE_DEFAULT_LAYER })
+        : undefined;
     for (const group of STYLE_RULE_GROUPS) {
         const groupLayer = stylesheet.insertRule({
             kind: 'layer',
@@ -827,10 +837,8 @@ function createGeneratedLayerContainers(stylesheet: StyleCompilerInput['styleshe
             name: STYLE_RULE_GROUP_LAYERS[group],
         });
         if (group !== 'library') {
-            declarationLayerContainers.set(
-                group,
-                createDeclarationLayerContainers(groupLayer, group, !!stylesheet.atomicClass)
-            );
+            const atomic = defaultLayer?.insertRule({ kind: 'layer', key: `default:${group}`, name: group });
+            declarationLayerContainers.set(group, createDeclarationLayerContainers(groupLayer, group, atomic));
             continue;
         }
 
@@ -863,7 +871,7 @@ function createGeneratedLayerContainers(stylesheet: StyleCompilerInput['styleshe
 function createDeclarationLayerContainers(
     parent: StyleRuleContainerAdapter,
     keyPrefix: string,
-    supportsAtomicClasses = false
+    atomic?: StyleRuleContainerAdapter
 ): StyleDeclarationLayerContainers {
     parent.insertRule({
         kind: 'layer-statement',
@@ -876,28 +884,9 @@ function createDeclarationLayerContainers(
         key: `${keyPrefix}:normal`,
         name: 'normal',
     });
-    let orderedNormal = normal;
-    let atomic: StyleRuleContainerAdapter | undefined;
-    if (supportsAtomicClasses) {
-        normal.insertRule({
-            kind: 'layer-statement',
-            key: `${keyPrefix}:normal:atomic-layer-order`,
-            names: ['atomic', 'ordered'],
-        });
-        atomic = normal.insertRule({
-            kind: 'layer',
-            key: `${keyPrefix}:normal:atomic`,
-            name: 'atomic',
-        });
-        orderedNormal = normal.insertRule({
-            kind: 'layer',
-            key: `${keyPrefix}:normal:ordered`,
-            name: 'ordered',
-        });
-    }
 
     return {
-        normal: orderedNormal,
+        normal,
         custom: parent.insertRule({
             kind: 'layer',
             key: `${keyPrefix}:custom`,

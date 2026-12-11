@@ -1,8 +1,10 @@
 import { createAuthClient } from 'better-auth/client';
 import { magicLinkClient, emailOTPClient } from 'better-auth/client/plugins';
 import { getServerUrl } from '@/_common/helpers/code/backendWorkflows.js';
-import { useBackAuthStore } from '@/pinia/backAuth.js';
-
+/* wwFront:start */
+import { goToAppAccessSignedOut } from '@/_common/helpers/code/appAccessRedirects';
+/* wwFront:end */
+ 
 function getPageUrl(pageConfig = {}) {
     if (pageConfig.type === 'internal') {
         const pageId = pageConfig.pageId;
@@ -37,7 +39,7 @@ export default {
     hooks: {
         'auth-refresh': async ({ instance } = {}) => {
             if (!instance) throw new Error('WeWeb Auth instance is required');
-            const backAuthStore = useBackAuthStore(wwLib.$pinia);
+            const backAuthStore = wwLib.store.backAuth;
 
             try {
                 const { data, error } = await instance.getSession();
@@ -66,7 +68,7 @@ export default {
 
             if (error) throw error;
 
-            const backAuthStore = useBackAuthStore(wwLib.$pinia);
+            const backAuthStore = wwLib.store.backAuth;
             await backAuthStore.refresh();
 
             return data;
@@ -84,7 +86,7 @@ export default {
 
             if (error) throw error;
 
-            const backAuthStore = useBackAuthStore(wwLib.$pinia);
+            const backAuthStore = wwLib.store.backAuth;
             await backAuthStore.refresh();
 
             return data;
@@ -128,13 +130,22 @@ export default {
 
             if (error) throw error;
 
-            const backAuthStore = useBackAuthStore(wwLib.$pinia);
+            const backAuthStore = wwLib.store.backAuth;
             await backAuthStore.refresh();
 
             return data;
         },
         signout: async ({ args }, { instance }) => {
             if (!instance) throw new Error('WeWeb Auth instance is required');
+            /* wwFront:start */
+            if (window.wwg_designInfo?.auth?.appAccess === 'internal') {
+                await instance.signOut();
+                goToAppAccessSignedOut();
+                // The page is leaving: what the workflow does next (going to a page, its own login page...) would sign
+                // the person back in.
+                return new Promise(() => {});
+            }
+            /* wwFront:end */
             const result = await instance.signOut({
                 fetchOptions: {
                     onSuccess: () => {
@@ -145,7 +156,7 @@ export default {
                 },
             });
 
-            const backAuthStore = useBackAuthStore(wwLib.$pinia);
+            const backAuthStore = wwLib.store.backAuth;
             backAuthStore.setAuthUser(null);
             backAuthStore.setAuthSession(null);
 
@@ -291,7 +302,7 @@ export default {
             });
 
             if (!error) {
-                const backAuthStore = useBackAuthStore(wwLib.$pinia);
+                const backAuthStore = wwLib.store.backAuth;
                 await backAuthStore.refresh();
             }
 
@@ -308,7 +319,7 @@ export default {
             });
 
             if (!error) {
-                const backAuthStore = useBackAuthStore(wwLib.$pinia);
+                const backAuthStore = wwLib.store.backAuth;
                 await backAuthStore.refresh();
             }
 

@@ -1,4 +1,17 @@
-import { computed, createSSRApp, defineComponent, h, provide, reactive, ref, unref } from 'vue';
+// @vitest-environment jsdom
+import { withStoreRegistry } from '@/pinia/testRegistry.test-support';
+import {
+    computed,
+    createRenderer,
+    createSSRApp,
+    defineComponent,
+    h,
+    nextTick,
+    provide,
+    reactive,
+    ref,
+    unref,
+} from 'vue';
 import { renderToString } from '@vue/server-renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -47,39 +60,43 @@ vi.mock('@/_common/helpers/pathResolver.js', () => ({ getPath: (path: string) =>
 vi.mock('./wwLayoutItem.vue', () => ({ default: defineComponent({ render: () => null }) }));
 import wwLayout from './wwLayout.vue';
 import { useLayoutItemStyle } from '@/_front/use/useLayoutItemMarker';
+import { moveWwObjectBetweenLayouts } from '@/_common/editor/layout/moveWwObjectBetweenLayouts';
 
 function installWwLib() {
-    vi.stubGlobal('wwLib', {
-        wwFormula: { getValue: (value: unknown) => value },
-        editorDragStore: {
-            isDraggingElement: ref(false),
-            dropElementLayoutId: ref(null),
-            dropElementLayoutIndex: ref(null),
-            dropElementVisuallyConstrained: ref(false),
-            dropElementStructuralOrder: ref(null),
-            dropElementOperation: ref(null),
-            draggedSize: ref(null),
-        },
-        editorUXStore: {
-            isEditing: ref(false),
-            editingComponent: ref(null),
-        },
-        editorSelectionStore: {
-            unselectAllComponents: vi.fn(),
-            selectComponent: vi.fn(),
-        },
-        globalVariables: {
-            layoutOptions: new Map(),
-            componentLayoutChildren: new Map(),
-            componentHasTooMuchData: new Map(),
-        },
-        getFrontDocument: () => null,
-        getFrontWindow: () => null,
-        $store: { dispatch: vi.fn(), getters: {} },
-        $on: vi.fn(),
-        $off: vi.fn(),
-        $emit: vi.fn(),
-    });
+    vi.stubGlobal(
+        'wwLib',
+        withStoreRegistry({
+            wwFormula: { getValue: (value: unknown) => value },
+            editorDragStore: {
+                isDraggingElement: ref(false),
+                dropElementLayoutId: ref(null),
+                dropElementLayoutIndex: ref(null),
+                dropElementVisuallyConstrained: ref(false),
+                dropElementStructuralOrder: ref(null),
+                dropElementOperation: ref(null),
+                draggedSize: ref(null),
+            },
+            editorUXStore: {
+                isEditing: ref(false),
+                editingComponent: ref(null),
+            },
+            editorSelectionStore: {
+                unselectAllComponents: vi.fn(),
+                selectComponent: vi.fn(),
+            },
+            globalVariables: {
+                layoutOptions: new Map(),
+                componentLayoutChildren: new Map(),
+                componentHasTooMuchData: new Map(),
+            },
+            getFrontDocument: () => null,
+            getFrontWindow: () => null,
+            $store: { dispatch: vi.fn(), getters: {} },
+            $on: vi.fn(),
+            $off: vi.fn(),
+            $emit: vi.fn(),
+        })
+    );
 }
 
 function createLayoutApp({
@@ -92,6 +109,9 @@ function createLayoutApp({
     resolveDisplay,
     resolveTextAlign,
     slotOmitsItemStyle = false,
+    componentData = ref({}),
+    layers = {},
+    appFactory = createSSRApp,
 }: {
     slot?: (props: Record<string, unknown>) => unknown;
     elementStyles?: unknown[];
@@ -102,6 +122,9 @@ function createLayoutApp({
     resolveDisplay?: () => string;
     resolveTextAlign?: () => string | undefined;
     slotOmitsItemStyle?: boolean;
+    componentData?: ReturnType<typeof ref>;
+    layers?: Record<string, unknown>;
+    appFactory?: (component: any) => any;
 }) {
     const content = reactive({
         '_ww-layout_flexDirection': 'row',
@@ -120,7 +143,7 @@ function createLayoutApp({
             };
         },
     });
-    const app = createSSRApp({
+    const app = appFactory({
         setup() {
             provide('componentContent', content);
             provide(
@@ -136,7 +159,8 @@ function createLayoutApp({
                 rawTextAlign: () => textAlign,
             });
             provide('_wwElementUid', 'layout-owner');
-            provide('componentData', ref({}));
+            provide('componentData', componentData);
+            provide('_wwLibraryComponentLayers', layers);
 
             return () =>
                 h(
@@ -154,9 +178,61 @@ function createLayoutApp({
     return app;
 }
 
+// A real Vue client renderer: lifecycle hooks execute, without starting a browser or an application server.
+function createLifecycleRenderer() {
+    const node = (type: string) => ({ type, children: [] as any[], parent: null as any, text: '' });
+    return createRenderer<any, any>({
+        createElement: node,
+        createText: text => ({ ...node('text'), text }),
+        createComment: text => ({ ...node('comment'), text }),
+        insert(child, parent, anchor = null) {
+            if (child.parent) child.parent.children.splice(child.parent.children.indexOf(child), 1);
+            child.parent = parent;
+            const index = anchor ? parent.children.indexOf(anchor) : -1;
+            if (index === -1) parent.children.push(child);
+            else parent.children.splice(index, 0, child);
+        },
+        remove(child) {
+            if (child.parent) child.parent.children.splice(child.parent.children.indexOf(child), 1);
+            child.parent = null;
+        },
+        setElementText(element, text) {
+            element.text = text;
+        },
+        setText(element, text) {
+            element.text = text;
+        },
+        parentNode: element => element.parent,
+        nextSibling: element => element.parent?.children[element.parent.children.indexOf(element) + 1] || null,
+        patchProp: () => {},
+    });
+}
+
 describe('wwLayout Vue adapter', () => {
     beforeEach(() => {
         installWwLib();
+    });
+
+    it('moves a child once across two repeat occurrences of the same authored layout', async () => {
+        await renderToString(createLayoutApp({}));
+        await renderToString(createLayoutApp({}));
+        const options = wwLib.globalVariables.layoutOptions;
+        const [first, second] = [...options.keys()];
+        const commit = vi.fn();
+        const runtime = { prepare: (id, request) => options.get(id).prepareWwObjectMove(request), commit };
+        const request = {
+            wwObjectId: 'first',
+            source: { layoutId: first, index: 0 },
+            destination: { layoutId: second, index: 0 },
+        };
+        await expect(moveWwObjectBetweenLayouts(request, runtime)).resolves.toBe(false);
+        expect(commit).not.toHaveBeenCalled();
+        request.destination.index = 2;
+        await expect(moveWwObjectBetweenLayouts(request, runtime)).resolves.toBe(true);
+        const mutation = commit.mock.calls[0][0];
+        expect(mutation.originElement.value).toEqual([layoutFixture.items[1], layoutFixture.items[0]]);
+        expect(mutation.targetElement).toEqual(mutation.originElement);
+        expect(layoutFixture.items.map(item => item.uid)).toEqual(['first', 'last']);
     });
 
     it('forwards push-last through extraStyle to the default wwElement adapter', async () => {
@@ -224,5 +300,95 @@ describe('wwLayout Vue adapter', () => {
         await renderToString(createLayoutApp({ elementStyles, slotOmitsItemStyle: true }));
 
         expect(elementStyles).toEqual([undefined, { marginLeft: 'auto' }]);
+    });
+
+    it.each(['dropzone flag removed', 'parent identity changed'])(
+        'cleans the registered layout key after %s without touching another instance',
+        async change => {
+            const renderer = createLifecycleRenderer();
+            const data = ref({
+                parentLibraryComponentId: 'base',
+                _state: { libraryComponentInjected: { 'content.children': true } },
+            });
+            const siblingData = ref({
+                parentLibraryComponentId: 'base',
+                _state: { libraryComponentInjected: { 'content.children': true } },
+            });
+            const errors: unknown[] = [];
+            const first = createLayoutApp({
+                componentData: data,
+                layers: { base: { componentIdentifier: { uid: 'instance-a' } } },
+                appFactory: renderer.createApp,
+            });
+            const sibling = createLayoutApp({
+                componentData: siblingData,
+                layers: { base: { componentIdentifier: { uid: 'instance-b' } } },
+                appFactory: renderer.createApp,
+            });
+            first.config.errorHandler = (error: unknown) => errors.push(error);
+            sibling.config.errorHandler = (error: unknown) => errors.push(error);
+            first.mount({ children: [] });
+            sibling.mount({ children: [] });
+            const map = wwLib.globalVariables.componentLayoutChildren;
+            const firstKey = 'element_layout-owner_instance-a_children';
+            const siblingKey = 'element_layout-owner_instance-b_children';
+            const [firstId] = map.get(firstKey);
+            const siblingIds = [...map.get(siblingKey)];
+            expect(wwLib.globalVariables.layoutOptions.has(firstId)).toBe(true);
+            if (change === 'dropzone flag removed') data.value._state.libraryComponentInjected = {} as any;
+            else data.value.parentLibraryComponentId = 'detached';
+            first.unmount();
+            await nextTick();
+            expect(errors).toEqual([]);
+            expect(map.has(firstKey)).toBe(false);
+            expect(map.get(siblingKey)).toEqual(siblingIds);
+            expect(wwLib.globalVariables.layoutOptions.has(firstId)).toBe(false);
+            sibling.unmount();
+            await nextTick();
+            expect(map.size).toBe(0);
+        }
+    );
+
+    it('cleans its original non-dropzone registration after a dropzone marker is added late', async () => {
+        const renderer = createLifecycleRenderer();
+        const data = ref({
+            parentLibraryComponentId: 'base',
+            _state: { libraryComponentInjected: {} as Record<string, boolean> },
+        });
+        const errors: unknown[] = [];
+        const app = createLayoutApp({
+            componentData: data,
+            layers: { base: { componentIdentifier: { uid: 'instance-a' } } },
+            appFactory: renderer.createApp,
+        });
+        const sibling = createLayoutApp({ appFactory: renderer.createApp });
+        app.config.errorHandler = (error: unknown) => errors.push(error);
+        sibling.config.errorHandler = (error: unknown) => errors.push(error);
+        app.mount({ children: [] });
+        sibling.mount({ children: [] });
+        const key = 'element_layout-owner_children';
+        const [, siblingId] = wwLib.globalVariables.componentLayoutChildren.get(key);
+        data.value._state.libraryComponentInjected['content.children'] = true;
+        app.unmount();
+        await nextTick();
+        expect(errors).toEqual([]);
+        expect(wwLib.globalVariables.componentLayoutChildren.get(key)).toEqual([siblingId]);
+        sibling.unmount();
+        await nextTick();
+        expect(wwLib.globalVariables.componentLayoutChildren.size).toBe(0);
+        expect(wwLib.globalVariables.layoutOptions.size).toBe(0);
+    });
+
+    it('does not fail disposal when its registry entry was already released', async () => {
+        const renderer = createLifecycleRenderer();
+        const errors: unknown[] = [];
+        const app = createLayoutApp({ appFactory: renderer.createApp });
+        app.config.errorHandler = (error: unknown) => errors.push(error);
+        app.mount({ children: [] });
+        wwLib.globalVariables.componentLayoutChildren.clear();
+        app.unmount();
+        await nextTick();
+        expect(errors).toEqual([]);
+        expect(wwLib.globalVariables.layoutOptions.size).toBe(0);
     });
 });

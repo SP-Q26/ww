@@ -603,7 +603,9 @@ Core functions are dev-time utilities the editor and the AI call to configure ac
     ```js
     app.route('/v2/projects/:projectId/integrations/<name>/<resource>')
         .post(
-            verifyServiceOrFallback(newMdlw.usersMdlw.ensureAccess, newMdlw.designsMdlw.ensureAccess),
+            // ['weweb-ai'] lists the services allowed to call the route (the AI configures actions through it);
+            // weweb-back refuses to start on a verifyServiceOrFallback route without that list.
+            verifyServiceOrFallback(['weweb-ai'], newMdlw.usersMdlw.ensureAccess, newMdlw.designsMdlw.ensureAccess),
             integrationsMdwl.ensureConnection,     // reads req.body.connectionId → sets req.connection
             <name>Ctrl.getResource,
         );
