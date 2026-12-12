@@ -30,7 +30,7 @@
 | Prerender `hreflang` | www (ideal) or fixed at runtime | **`weweb-preview.io`** still in static HTML |
 | `#wwj-canonical` | yes | yes |
 
-**Conclusion:** v22 shipped canvas **v22** assets, but Project Head on WeWeb is **not** the full `docs/journal/JOURNAL_PROJECT_HEAD_PASTE.html` block. Replace the **entire** Head (select all → paste from git → publish **v23**).
+**Conclusion:** v22 canvas Head still had the legacy **Slim** inline hydrate block. **Git SSOT:** `custom-code/wwj-project-head.html` (no post counts; `wwj-posts-hydrate.js` reads `/wwj-posts.json`). Vercel runs `scripts/inject-wwj-project-head.mjs` before build. Mirror the same file in WeWeb Project Head when publishing.
 
 ## Verify after v23
 

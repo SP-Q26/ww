@@ -313,7 +313,7 @@ Map WW Venue DS classes to WWJ `components/*`:
 |-------|------|
 | WWE CSS canon | `WWE/weweb/ww-brand.css` |
 | WWE Head | `WWE/weweb/WEWEB_HEAD_PASTE.html` |
-| WWJ Head paste | `docs/journal/JOURNAL_PROJECT_HEAD_PASTE.html` |
+| WWJ Project Head (git) | `custom-code/wwj-project-head.html` · Vercel `inject-wwj-project-head.mjs` · catalog `/wwj-posts.json` only |
 | WWL positioning | `docs/luxe/PRICING_POSITIONING_SPEC.md` |
 | WWJ WeWeb prompts v2 | (chat) split DS + Home elevation prompts |
 | WW Venue DS guidelines | WeWeb project WW Venue → Design system guidelines (Nov–Dec 2026) |
