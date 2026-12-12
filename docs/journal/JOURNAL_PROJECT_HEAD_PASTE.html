@@ -1,4 +1,5 @@
 <!-- WW Journal · Project → Custom code → Head (paste entire block before GitHub publish) -->
+<!-- 64 posts · catalog /wwj-posts.json · hydrate in Head — do NOT inline posts here -->
 <!-- Sync: page favicon = images/512-wwj-favicon.png · git /public/favicon.* after export -->
 
 <link rel="icon" type="image/png" sizes="32x32" href="/images/48-wwj-favicon.png" />
@@ -12,17 +13,17 @@
 <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="canonical" href="https://www.whisperingwoodsweddings.com/" id="wwj-canonical" />
-<script src="/ww-journal-site-config.js?v=18"></script>
-<link rel="stylesheet" href="/ww-tour-modal.css?v=18" />
-<script src="/ww-tour-modal.js?v=18"></script>
-<script src="/ww-journal-bridge.js?v=18"></script>
-<script src="/wwj-root-router.js?v=18"></script>
-<link rel="stylesheet" href="/wwj-wildlife-train.css?v=18" />
-<script src="/wwj-posts-hydrate.js?v=18" defer></script>
-<script src="/wwj-article-seo.js?v=18" defer></script>
-<script src="/wwj-feed-story-count.js?v=18" defer></script>
-<script src="/wwj-field-notes-week.js?v=18" defer></script>
-<script src="/wwj-wildlife-train.js?v=18" defer></script>
+<script src="/ww-journal-site-config.js?v=20"></script>
+<link rel="stylesheet" href="/ww-tour-modal.css?v=20" />
+<script src="/ww-tour-modal.js?v=20"></script>
+<script src="/ww-journal-bridge.js?v=20"></script>
+<script src="/wwj-root-router.js?v=20"></script>
+<link rel="stylesheet" href="/wwj-wildlife-train.css?v=20" />
+<script src="/wwj-posts-hydrate.js?v=20" defer></script>
+<script src="/wwj-article-seo.js?v=20" defer></script>
+<script src="/wwj-feed-story-count.js?v=20" defer></script>
+<script src="/wwj-field-notes-week.js?v=20" defer></script>
+<script src="/wwj-wildlife-train.js?v=20" defer></script>
 <script>
 (function () {
   var SITE = "https://www.whisperingwoodsweddings.com";
@@ -50,19 +51,42 @@
     }
     og.setAttribute("content", href);
   }
-  function boot() {
+  function setHreflang() {
+    var path = canonPath();
+    var href = SITE + (path === "/" ? "/" : path);
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (el) {
+      if (el.href && el.href.indexOf("weweb-preview.io") !== -1) el.remove();
+    });
+    ["x-default", "en"].forEach(function (lang) {
+      var id = "wwj-hreflang-" + lang;
+      var link = document.getElementById(id);
+      if (!link) {
+        link = document.createElement("link");
+        link.id = id;
+        link.rel = "alternate";
+        document.head.appendChild(link);
+      }
+      link.hreflang = lang;
+      link.href = href;
+    });
+  }
+  function syncSeoUrls() {
     setCanonical();
+    setHreflang();
+  }
+  function boot() {
+    syncSeoUrls();
     var _push = history.pushState;
     var _replace = history.replaceState;
     history.pushState = function () {
       _push.apply(this, arguments);
-      setCanonical();
+      syncSeoUrls();
     };
     history.replaceState = function () {
       _replace.apply(this, arguments);
-      setCanonical();
+      syncSeoUrls();
     };
-    window.addEventListener("popstate", setCanonical);
+    window.addEventListener("popstate", syncSeoUrls);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
