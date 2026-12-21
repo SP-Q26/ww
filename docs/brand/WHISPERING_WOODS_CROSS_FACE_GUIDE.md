@@ -5,6 +5,8 @@
 
 **Use when:** WeWeb AI elevation, new sections, git Head/CSS, or copy review on any of the three doors.
 
+**Eco-luxe voice (internal):** `docs/brand/ECO_LUXE_NOTES.md`
+
 ---
 
 ## 1 · Estate faces (one property, three doors)
