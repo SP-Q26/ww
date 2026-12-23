@@ -9,8 +9,15 @@ export NPM_CONFIG_AUDIT=false
 export NPM_CONFIG_PREFER_OFFLINE=true
 
 npm ci --no-progress
+node scripts/sync-wwj-icons.mjs
+node scripts/sync-wwj-discovery.mjs
+node scripts/sync-wwj-og.mjs
 node scripts/inject-wwj-project-head.mjs
 node scripts/restore-postbuild-wwj.mjs
 node scripts/generate-wwj-seo-static.mjs
 node scripts/verify-wwj-public.mjs
+node scripts/audit-wwj-og.mjs
+node scripts/audit-wwj-ai-discoverability.mjs
 npm run build
+node scripts/ensure-wwj-public-in-dist.mjs
+node scripts/expand-wwj-article-meta.mjs

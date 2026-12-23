@@ -1,0 +1,22 @@
+{
+  "name": "Whispering Woods Journal",
+  "short_name": "WW Journal",
+  "description": "Wedding and estate portrait guides — Harvard, IL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141F19",
+  "theme_color": "#141F19",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/images/192-wwj-favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/512-wwj-favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

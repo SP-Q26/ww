@@ -1,0 +1,24 @@
+{
+  "host": "https://www.whisperingwoodsweddings.com",
+  "cacheVersion": "22",
+  "default": {
+    "image": "/images/512-wwj-favicon.png",
+    "imageAlt": "Whispering Woods Journal — private estate wedding guides, Harvard IL",
+    "twitterCard": "summary_large_image"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "image": "/images/512-wwj-favicon.png",
+      "ogTitle": "Whispering Woods Journal · Wedding & Estate Guides · Harvard, IL",
+      "ogDescription": "Editorial guides: field notes, wedding planning, engagement sessions, and portrait styling across forty private acres in Harvard, IL.",
+      "twitterTitle": "Whispering Woods Journal",
+      "twitterDescription": "Estate wedding & portrait guides · Harvard, IL · whisperingwoodsweddings.com"
+    },
+    {
+      "pathPrefix": "/p/",
+      "image": "/images/512-wwj-favicon.png",
+      "twitterCard": "summary_large_image"
+    }
+  ]
+}

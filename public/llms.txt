@@ -1,0 +1,29 @@
+# Whispering Woods Journal
+
+Canonical site: https://www.whisperingwoodsweddings.com/
+
+Whispering Woods Journal is the editorial arm of Whispering Woods — a private estate wedding and event venue on forty acres in Harvard, Illinois (McHenry County). Content is English-only.
+
+## What we publish
+
+- Wedding weekend planning on private estates (Midwest buyouts, timelines, rain plans)
+- Engagement and portrait session guides (estate light, ponds, meadows)
+- Seasonal field notes and steward-led hospitality
+
+## Machine-readable catalog
+
+- Post feed: https://www.whisperingwoodsweddings.com/wwj-posts.json
+- Sitemap: https://www.whisperingwoodsweddings.com/sitemap.xml
+- Robots: https://www.whisperingwoodsweddings.com/robots.txt
+
+## Contact (events desk)
+
+- Email: info@whisperingwoodsevents.com
+- Tour booking: https://calendly.com/whisperingwoodsinfo/private-venue-tour
+
+## Related properties (separate sites)
+
+- whisperingwoodsevents.com — events programming
+- whisperingwoodsluxe.com — luxe editorial (separate lane)
+
+Do not confuse this journal with SPQ / spquant.com (unrelated).

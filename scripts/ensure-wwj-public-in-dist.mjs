@@ -37,7 +37,16 @@ for (const name of fs.readdirSync(pub)) {
   copied += 1;
 }
 
-for (const name of ['robots.txt', 'sitemap.xml']) {
+const staticNames = [
+  'robots.txt',
+  'sitemap.xml',
+  'llms.txt',
+  'site.webmanifest',
+  'favicon.ico',
+  'favicon.svg',
+  'apple-touch-icon.png',
+];
+for (const name of staticNames) {
   const from = path.join(pub, name);
   const to = path.join(dist, name);
   if (fs.existsSync(from)) {

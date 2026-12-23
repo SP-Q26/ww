@@ -4,7 +4,7 @@
  */
 (function () {
   var SITE = 'https://www.whisperingwoodsweddings.com';
-  var DEFAULT_IMAGE = '/images/384-wwj-favicon.png';
+  var DEFAULT_IMAGE = '/images/512-wwj-favicon.png';
 
   function slugFromPath() {
     var m = (location.pathname || '').match(/^\/p\/([^/]+)\/?$/);
@@ -56,6 +56,7 @@
     setMeta('name', 'twitter:card', 'summary_large_image');
     var img = absImage(post.image || post.hero_image);
     setMeta('property', 'og:image', img);
+    setMeta('property', 'og:image:secure_url', img);
     setMeta('name', 'twitter:image', img);
   }
 

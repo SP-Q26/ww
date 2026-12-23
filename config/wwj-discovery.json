@@ -1,0 +1,38 @@
+{
+  "projectName": "Whispering Woods Journal",
+  "primaryHost": "https://www.whisperingwoodsweddings.com",
+  "apexHost": "https://whisperingwoodsweddings.com",
+  "aliases": ["whisperingwoodsweddings.com"],
+  "vercel": {
+    "team": "spq",
+    "project": "ww-journal",
+    "root": "."
+  },
+  "locale": "en_US",
+  "inLanguage": "en-US",
+  "twitterSite": "",
+  "publisherName": "Whispering Woods Journal",
+  "defaultOgImage": "/images/512-wwj-favicon.png",
+  "ogImageWidth": 512,
+  "ogImageHeight": 512,
+  "ogImageType": "image/png",
+  "home": {
+    "path": "/",
+    "title": "Whispering Woods Journal · Wedding & Estate Guides · Harvard, IL",
+    "description": "Editorial guides: field notes, wedding planning, engagement sessions, and portrait styling across forty private acres in Harvard, IL.",
+    "ogType": "website"
+  },
+  "articleShell": {
+    "pathPrefix": "/p/",
+    "ogType": "article",
+    "fallbackTitle": "Whispering Woods Journal · Estate Guide",
+    "fallbackDescription": "Wedding and estate portrait guides from Harvard, IL — private weekend buyouts, ponds, and on-site rituals."
+  },
+  "schema": {
+    "businessType": "EventVenue",
+    "name": "Whispering Woods",
+    "addressLocality": "Harvard",
+    "addressRegion": "IL",
+    "addressCountry": "US"
+  }
+}

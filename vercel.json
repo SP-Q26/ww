@@ -18,6 +18,12 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "whisperingwoodsweddings.com" }],
+      "destination": "https://www.whisperingwoodsweddings.com/:path*",
+      "statusCode": 308
+    },
     { "source": "/p/:slug/", "destination": "/p/:slug", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },

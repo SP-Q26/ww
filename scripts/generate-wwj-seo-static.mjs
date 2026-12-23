@@ -6,8 +6,13 @@ import path from 'node:path';
 
 const root = process.cwd();
 const pub = path.join(root, 'public');
+const discoveryPath = path.join(root, 'config', 'wwj-discovery.json');
+const discovery = fs.existsSync(discoveryPath)
+  ? JSON.parse(fs.readFileSync(discoveryPath, 'utf8'))
+  : null;
 const site =
   process.env.WWJ_SITE_URL?.replace(/\/+$/, '') ||
+  discovery?.primaryHost?.replace(/\/+$/, '') ||
   'https://www.whisperingwoodsweddings.com';
 
 const postsPath = path.join(pub, 'wwj-posts.json');
@@ -20,7 +25,10 @@ const body = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
 const posts = Array.isArray(body) ? body : body.posts || [];
 const today = new Date().toISOString().slice(0, 10);
 
-const urls = [{ loc: `${site}/`, lastmod: today, priority: '1.0' }];
+const urls = [
+  { loc: `${site}/`, lastmod: today, priority: '1.0' },
+  { loc: `${site}/llms.txt`, lastmod: today, priority: '0.3' },
+];
 for (const post of posts) {
   if (!post?.slug) continue;
   const lastmod = (post.published || today).slice(0, 10);
@@ -31,7 +39,26 @@ for (const post of posts) {
   });
 }
 
-const robots = `User-agent: *
+const robots = `# Whispering Woods Journal — ${site}
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
 Allow: /
 
 Sitemap: ${site}/sitemap.xml
