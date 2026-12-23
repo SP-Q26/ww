@@ -18,7 +18,9 @@ if (!fs.existsSync(dist)) {
 }
 
 const FAVICON_OG_RE =
-  /<meta\s+(?:name|property)="(?:og:image|twitter:image|image)"\s+content="[^"]*(?:384|512)-wwj-favicon[^"]*"[^>]*>\s*/gi;
+  /<meta\s+(?:name|property)="(?:og:image(?::width|:height|:type|:secure_url|:alt)?|twitter:image|image)"\s+content="[^"]*(?:384|512)-wwj-favicon[^"]*"[^>]*>\s*/gi;
+const FAVICON_OG_DIM_RE =
+  /<meta\s+property="og:image:(?:width|height|type)"\s+content="(?:512|384|image\/png)"[^>]*>\s*/gi;
 const SUMMARY_CARD_RE = /<meta\s+name="twitter:card"\s+content="summary"\s*\/?>\s*/gi;
 const ITEMPROP_FAVICON_RE = /<meta\s+itemprop="image"\s+content="[^"]*favicon[^"]*"[^>]*>\s*/gi;
 
@@ -27,6 +29,7 @@ function patchFile(file) {
   const before = html;
   html = html.replace(SUMMARY_CARD_RE, '');
   html = html.replace(FAVICON_OG_RE, '');
+  html = html.replace(FAVICON_OG_DIM_RE, '');
   html = html.replace(ITEMPROP_FAVICON_RE, '');
   if (!html.includes('property="og:image"')) {
     const insert = `<meta property="og:image" content="${hub}" />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:image" content="${hub}" />\n`;

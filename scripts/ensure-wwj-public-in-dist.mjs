@@ -55,4 +55,18 @@ for (const name of staticNames) {
   }
 }
 
-console.log('[wwj-static] ensured wwj pack in dist/', { copied });
+const imagesDir = path.join(pub, 'images');
+const distImages = path.join(dist, 'images');
+if (fs.existsSync(imagesDir)) {
+  fs.mkdirSync(distImages, { recursive: true });
+  fs.cpSync(imagesDir, distImages, { recursive: true, force: true });
+  copied += 1;
+}
+
+const ogShare = path.join(distImages, 'og-share-home.jpg');
+if (!fs.existsSync(ogShare)) {
+  console.error('[wwj-static] missing dist/images/og-share-home.jpg — run brand:assets before build');
+  process.exit(1);
+}
+
+console.log('[wwj-static] ensured wwj pack in dist/', { copied, ogShareBytes: fs.statSync(ogShare).size });
