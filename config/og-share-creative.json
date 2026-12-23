@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "cta": "Tour the grounds",
+  "tokens": {
+    "linen": "#F9F6F0",
+    "linen_line": "#E5DFD5",
+    "pine": "#1E2D24",
+    "pine_deep": "#141F19",
+    "pine_soft": "#2A3D32",
+    "bark": "#2C2623",
+    "gold": "#C49A5A",
+    "gold_eyebrow": "#86612A",
+    "sage": "#7B8E7A",
+    "muted": "#5A665C",
+    "cta_text_on_gold": "#1E2D24",
+    "cta_text_on_pine": "#F9F6F0",
+    "gold_hairline": "#C49A5A",
+    "btn_radius": 2,
+    "btn_h": 44,
+    "btn_pad_x": 22,
+    "gutter": 56,
+    "radius_mark": 16
+  },
+  "fonts": [
+    "Montserrat-SemiBold.ttf",
+    "CormorantGaramond-SemiBold.ttf"
+  ],
+  "layout": {
+    "size": [
+      1200,
+      630
+    ],
+    "panel_width": 588,
+    "button": {
+      "h": 44,
+      "radius": 2
+    },
+    "spacing": {
+      "gutter": 56,
+      "hook_size": 48,
+      "deck_size": 22
+    }
+  },
+  "assets": {
+    "home_jpeg": "/images/og-share-home.jpg",
+    "mark_png": "/images/512-wwj-favicon.png"
+  },
+  "copy": {
+    "eyebrow": "HARVARD, IL \u00b7 40 PRIVATE ACRES",
+    "hook": "Field notes for private estate weekends.",
+    "subline": "Guides \u00b7 engagement light \u00b7 buyout timelines"
+  }
+}

@@ -6,11 +6,13 @@
 ## After metadata / catalog changes
 
 ```bash
-npm run qa:discovery
+npm run qa:discovery          # includes share:build + audit:og-share + audit:meta-preview
 # optional before ship:
 npm run audit:discoverability-prod
 npm run audit:social-crawlers
 ```
+
+**Hub share card:** `npm run share:build` · manifest `config/og-share-creative.json` · JPEG `public/images/og-share-home.jpg` (1200×630, linen hub + 2px gold CTA · Montserrat + Cormorant embedded).
 
 Vercel `scripts/vercel-build.sh` runs `icons:sync` → `discovery:sync` → `og:sync` → head inject → sitemap → local audits → build → per-slug article HTML for crawlers.
 
@@ -45,8 +47,14 @@ Vercel `scripts/vercel-build.sh` runs `icons:sync` → `discovery:sync` → `og:
 | LLM briefing | `public/llms.txt` |
 | Article crawler HTML | `scripts/expand-wwj-article-meta.mjs` post-build |
 
-## Known limits
+## Hub card / branding audit
 
-- Share image is **512×512** brand PNG until a dedicated **1200×630** JPEG is added (update `defaultOgImage` + audits).
+| Check | Command |
+|-------|---------|
+| Tokens · CTA · fonts · JPEG freshness | `npm run audit:og-share` |
+| 1200×630 + head tags | `npm run audit:meta-preview` |
+| Regenerate after copy/token change | `npm run share:build` |
+
+## Known limits
 - `POST /api/subscribe` may 503 until Vercel webhook env is set — unrelated to indexing.
 - WeWeb canvas Head should mirror `custom-code/wwj-project-head.html` for editor preview parity.

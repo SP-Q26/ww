@@ -25,3 +25,4 @@ Operator runbook: [SEARCH_AND_SOCIAL.md](./SEARCH_AND_SOCIAL.md).
 | `audit:discoverability-prod` | Live www, sitemap, favicons |
 | `audit:social-crawlers` | facebookexternalhit / Twitterbot / Googlebot |
 | `qa:discovery` | Local preflight chain |
+| `share:build` · `audit:og-share` · `audit:meta-preview` | Hub OG card (see [OG_SHARE_HUB_AUDIT.md](./OG_SHARE_HUB_AUDIT.md)) |

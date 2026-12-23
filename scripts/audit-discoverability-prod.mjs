@@ -75,6 +75,10 @@ for (const p of KEY) {
     err(`${p} og:image not absolute`);
     pathFail++;
   }
+  if (p === '/' && img && !img.includes('/images/og-share-home.jpg')) {
+    err(`${p} og:image should be branded hub card (/images/og-share-home.jpg)`);
+    pathFail++;
+  }
   if (!pathFail) ok(`${p} · canonical · OG`);
 }
 

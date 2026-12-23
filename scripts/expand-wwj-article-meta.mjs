@@ -31,7 +31,7 @@ const body = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
 const posts = Array.isArray(body) ? body : body.posts || [];
 
 function absImage(url) {
-  const fallback = `${host}/images/512-wwj-favicon.png`;
+  const fallback = `${host}/images/og-share-home.jpg`;
   if (!url) return fallback;
   if (url.startsWith('http')) return url;
   return host + (url.startsWith('/') ? url : `/${url}`);
@@ -56,6 +56,11 @@ for (const post of posts) {
   const img = absImage(post.image || post.hero_image);
 
   let html = template;
+  html = html.replace(/<meta name="twitter:card" content="summary"\s*\/?>\s*/gi, '');
+  html = html.replace(
+    /<meta[^>]+(?:384|512)-wwj-favicon[^>]+>\s*/gi,
+    '',
+  );
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(docTitle)}</title>`);
   html = setOrInsertMeta(html, 'name', 'description', esc(shortDesc));
   html = setOrInsertMeta(html, 'property', 'og:title', esc(title));

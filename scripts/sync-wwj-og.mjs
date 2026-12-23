@@ -50,11 +50,12 @@ const home = {
 
 src = src.replace(/"content":"summary"/g, `"content":"summary_large_image"`);
 src = src.replace(
-  /"content":"\/images\/[^"]+\?_wwcv=\d+"/g,
-  (m) => {
-    if (m.includes('384-wwj')) return `"content":"${imgAbs}?${q}"`;
-    return m;
-  },
+  /"content":"https:\/\/www\.whisperingwoodsweddings\.com\/images\/(384|512)-wwj-favicon\.png[^"]*"/g,
+  `"content":"${imgAbs}?${q}"`,
+);
+src = src.replace(
+  /"content":"\/images\/(384|512)-wwj-favicon\.png[^"]*"/g,
+  `"content":"${imgAbs}?${q}"`,
 );
 
 for (const [prop, val] of Object.entries({

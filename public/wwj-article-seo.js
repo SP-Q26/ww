@@ -4,7 +4,7 @@
  */
 (function () {
   var SITE = 'https://www.whisperingwoodsweddings.com';
-  var DEFAULT_IMAGE = '/images/512-wwj-favicon.png';
+  var DEFAULT_IMAGE = '/images/og-share-home.jpg';
 
   function slugFromPath() {
     var m = (location.pathname || '').match(/^\/p\/([^/]+)\/?$/);
