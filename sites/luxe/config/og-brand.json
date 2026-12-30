@@ -1,0 +1,50 @@
+{
+  "canvas": { "width": 1200, "height": 630 },
+  "colors": {
+    "canvas": "#f3ede4",
+    "canvasDeep": "#e8dfd3",
+    "card": "#141f19",
+    "cardBorder": "rgba(198, 161, 91, 0.38)",
+    "text": "#f3ede4",
+    "textMuted": "rgba(243, 237, 228, 0.72)",
+    "textDim": "rgba(243, 237, 228, 0.5)",
+    "ink": "#3a3632",
+    "gold": "#c4a574",
+    "goldDeep": "#a68858",
+    "goldBright": "#d4b88a",
+    "sage": "#7a8b78",
+    "ghostBorder": "rgba(196, 165, 116, 0.55)",
+    "chipBg": "rgba(122, 139, 120, 0.18)",
+    "chipBorder": "rgba(122, 139, 120, 0.42)"
+  },
+  "geometry": {
+    "cardRadius": 18,
+    "buttonRadius": 999,
+    "buttonPaddingY": 18,
+    "buttonPaddingX": 28,
+    "outerMargin": 48,
+    "cardPadding": 52,
+    "sectionGap": 28,
+    "ctaGap": 16
+  },
+  "type": {
+    "sans": "DM Sans",
+    "serif": "Cormorant Garamond"
+  },
+  "copy": {
+    "eyebrow": "MAY 15–16, 2027 · SPRING ON THE ESTATE",
+    "title": "Whispering Woods Luxe",
+    "subtitle": "Estate Portrait Weekend · Harvard, IL",
+    "tagline": "Sat · Class of 2027 seniors  ·  Sun · families & open portraits",
+    "chips": ["Spring grounds", "$1,420 all-in", "Whole weekend"],
+    "primaryCta": "Secure my spot",
+    "secondaryCta": "View pricing",
+    "footerNote": "whisperingwoodsluxe.com"
+  },
+  "output": {
+    "hubSvg": "public/og/og-hub-card.svg",
+    "defaultOg": "public/og-image.svg",
+    "rasterJpg": "public/og-image.jpg",
+    "rasterPng": "public/og-image.png"
+  }
+}

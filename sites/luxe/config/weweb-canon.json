@@ -1,0 +1,28 @@
+{
+  "projectId": "1b8147da-2812-42a5-946e-f83c582d3071",
+  "sessionCode": "2027-May",
+  "selectedDateDefault": "2027-05-15",
+  "eventStart": "2027-05-15",
+  "eventEnd": "2027-05-16",
+  "activeSeason": "spring",
+  "termsVersion": "2026-09-18",
+  "openGraphImage": "https://whisperingwoodsluxe.com/og-image.jpg",
+  "prerenderHome": true,
+  "workflows": {
+    "heroBoot": "8dbbd8ba-c8e9-420c-9c66-fb9b7aa4ff34",
+    "rosterFetch": "2b3a0aac-2f8e-4707-9238-3f7b6b2d920d",
+    "bookingSubmit": "wf_booking_form_submit",
+    "waitlistSubmit": "wf_waitlist_form_submit"
+  },
+  "rosterQuery": { "session_code": "2027-May" },
+  "bootCheckoutMustContain": [
+    "var SC = '2027-May'",
+    "2027-May",
+    "/api/wwluxe/waitlist",
+    "estate_date",
+    "Estate Portrait Weekend",
+    "7fb28a05-2621-4a06-ab13-8dc2898764b0"
+  ],
+  "forbiddenCopy": ["01-Fall", "October 18", "Sunday, October", "BY OCT 8", "inaugural estate appointments"],
+  "seoHeadMarkers": ["summary_large_image", "og-image.jpg", "max-image-preview:large"]
+}

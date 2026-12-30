@@ -1,0 +1,33 @@
+{
+  "projectName": "Whispering Woods Luxe",
+  "primaryHost": "https://whisperingwoodsluxe.com",
+  "wwwHost": "https://www.whisperingwoodsluxe.com",
+  "publisherName": "Whispering Woods Luxe",
+  "twitterSite": "",
+  "defaultLocale": "en_US",
+  "inLanguage": "en-US",
+  "defaultOgImage": "/og-image.jpg",
+  "ogImageWidth": 1200,
+  "ogImageHeight": 630,
+  "ogImageType": "image/jpeg",
+  "themeColor": "#141F19",
+  "home": {
+    "title": "Estate Portrait Weekend May 15–16, 2027 | Harvard, IL | Whispering Woods Luxe",
+    "description": "Spring estate portrait weekend on private Harvard grounds — Saturday Class of 2027 seniors, Sunday families & open portraits. $1,420 all-inclusive · $710 retainer.",
+    "ogType": "website"
+  },
+  "schema": {
+    "businessType": "ProfessionalService",
+    "name": "Whispering Woods Luxe",
+    "addressLocality": "Harvard",
+    "addressRegion": "IL",
+    "addressCountry": "US"
+  },
+  "event": {
+    "name": "Estate Portrait Weekend — May 15–16, 2027",
+    "startDate": "2027-05-15",
+    "endDate": "2027-05-16"
+  },
+  "gscVerification": "",
+  "bingVerification": ""
+}

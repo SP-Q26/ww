@@ -1,0 +1,45 @@
+{
+  "defaultImage": "/og-image.jpg",
+  "routes": [
+    {
+      "path": "/terms",
+      "html": "public/whispering-woods-luxe/terms/index.html",
+      "title": "Terms of Service · Whispering Woods Luxe",
+      "description": "Whispering Woods Luxe terms for the Class of 2027 estate senior experience — May 15–16, 2027 · Harvard, IL.",
+      "index": true
+    },
+    {
+      "path": "/privacypolicy",
+      "html": "public/whispering-woods-luxe/privacypolicy/index.html",
+      "title": "Privacy Policy · Whispering Woods Luxe",
+      "description": "Privacy policy for Whispering Woods Luxe estate senior portrait bookings and keepsake orders.",
+      "index": true
+    },
+    {
+      "path": "/order",
+      "html": "public/whispering-woods-luxe/order/index.html",
+      "title": "Design Your Collection · Whispering Woods Luxe",
+      "description": "Design your Whispering Woods Luxe heirloom collection at published estate retail. Reserve from the Chalet table.",
+      "index": true
+    },
+    {
+      "path": "/heirloom",
+      "html": "public/whispering-woods-luxe/order/index.html",
+      "title": "Design Your Collection · Whispering Woods Luxe",
+      "description": "Chalet heirloom pre-order and keepsake design for Class of 2027 estate seniors.",
+      "index": true
+    },
+    {
+      "path": "/booked",
+      "html": "public/whispering-woods-luxe/booked/index.html",
+      "title": "Reservation received · Whispering Woods Luxe",
+      "description": "Stripe checkout confirmation for Whispering Woods Luxe estate reservations.",
+      "index": false
+    }
+  ],
+  "sitemap": {
+    "includeWewebHome": true,
+    "wewebHomeUrl": "https://whisperingwoodsluxe.com/",
+    "exclude": ["/booked"]
+  }
+}

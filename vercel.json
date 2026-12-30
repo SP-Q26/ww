@@ -13,9 +13,17 @@
   },
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": false },
-    { "source": "/home/", "destination": "/", "permanent": false }
+    { "source": "/home/", "destination": "/", "permanent": false },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.whisperingwoodsluxe.com" }],
+      "destination": "https://whisperingwoodsluxe.com/:path*",
+      "permanent": true
+    }
   ],
   "rewrites": [
+    { "source": "/og-image.jpg", "destination": "/api/wwluxe/og-image" },
+    { "source": "/og-image.png", "destination": "/api/wwluxe/og-image" },
     { "source": "/heirloom/assets/:path*", "destination": "/whispering-woods-luxe/assets/:path*" },
     { "source": "/keepsakes/assets/:path*", "destination": "/whispering-woods-luxe/assets/:path*" },
     { "source": "/order/assets/:path*", "destination": "/whispering-woods-luxe/assets/:path*" },

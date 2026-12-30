@@ -1,6 +1,26 @@
 {
-  "name": "wwluxe-vercel",
+  "name": "whispering-woods-luxe",
   "private": true,
-  "version": "1.0.0",
-  "description": "Static heirloom checkout + legal + /api/wwluxe (no WeWeb Vite build)"
+  "type": "module",
+  "scripts": {
+    "og:hub": "node scripts/build-og-hub-card.mjs",
+    "audit:og-share": "node scripts/audit-og-share.mjs",
+    "audit:og-meta": "node scripts/audit-og-meta.mjs",
+    "icons:sync": "node scripts/icons-sync.mjs",
+    "discovery:sync": "node scripts/discovery-sync.mjs",
+    "og:sync": "node scripts/og-sync.mjs",
+    "sync:sitemap": "node scripts/sync-sitemap.mjs",
+    "discovery:all": "npm run og:hub && npm run icons:sync && npm run discovery:sync && npm run og:sync && npm run sync:sitemap",
+    "audit:og": "node scripts/audit-og.mjs",
+    "audit:ai-discoverability": "node scripts/audit-ai-discoverability.mjs",
+    "audit:discoverability-prod": "node scripts/audit-discoverability-prod.mjs",
+    "audit:social-crawlers": "node scripts/audit-social-crawlers.mjs",
+    "audit:discoverability": "npm run audit:og && npm run audit:og-share && npm run audit:ai-discoverability",
+    "audit:discoverability-prod-full": "npm run audit:discoverability-prod && npm run audit:social-crawlers && npm run audit:og-meta",
+    "smoke": "node scripts/wwluxe-dry-smoke.mjs",
+    "audit:weweb-git-parity": "node scripts/audit-weweb-git-parity.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.4"
+  }
 }

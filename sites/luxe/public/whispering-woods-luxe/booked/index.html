@@ -7,9 +7,40 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="Whispering Woods Luxe estate reservation confirmation." />
   <title>Reservation received · Whispering Woods Luxe</title>
-  <link rel="icon" href="/heirloom/assets/favicon.png" type="image/png" sizes="512x512" />
   <link rel="apple-touch-icon" href="/heirloom/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/heirloom/assets/wwluxe-shared.css" />
+<script id="ww-luxe-meta-pixel-preview">
+window.WWL_META_PIXEL_ID="2508095616282461";
+</script>
+<script src="/heirloom/assets/wwl-meta-pixel.js" defer></script>  <!-- WWL:icons:start -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<!-- WWL:icons:end -->
+  <!-- WWL:discovery:start -->
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:site_name" content="Whispering Woods Luxe" />
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://whisperingwoodsluxe.com/booked" />
+<meta property="og:url" content="https://whisperingwoodsluxe.com/booked" />
+<meta property="og:title" content="Reservation received · Whispering Woods Luxe" />
+<meta property="og:description" content="Stripe checkout confirmation for Whispering Woods Luxe estate reservations." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://whisperingwoodsluxe.com/og-image.jpg" />
+<meta property="og:image:secure_url" content="https://whisperingwoodsluxe.com/og-image.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Whispering Woods Luxe — Class of 2027 estate senior portraits, Harvard IL" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Reservation received · Whispering Woods Luxe" />
+<meta name="twitter:description" content="Stripe checkout confirmation for Whispering Woods Luxe estate reservations." />
+<meta name="twitter:image" content="https://whisperingwoodsluxe.com/og-image.jpg" />
+<link rel="alternate" type="text/plain" title="LLM briefing" href="https://whisperingwoodsluxe.com/llms.txt" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://whisperingwoodsluxe.com/sitemap.xml" />
+
+<!-- WWL:discovery:end -->
 </head>
 <body class="wwl-confirm-page">
   <main class="wwl-confirm" id="wwl-confirm" aria-live="polite" aria-busy="true">
@@ -32,8 +63,8 @@
       </div>
 
       <p class="wwl-confirm__eyebrow" id="confirm-eyebrow">Whispering Woods Luxe</p>
-      <h1 class="wwl-confirm__title" id="confirm-title">Payment received</h1>
-      <p class="wwl-confirm__lede" id="confirm-lede">Your estate reservation is confirmed.</p>
+      <h1 class="wwl-confirm__title" id="confirm-title">Confirming payment</h1>
+      <p class="wwl-confirm__lede" id="confirm-lede">We are verifying your Stripe checkout.</p>
 
       <div class="wwl-confirm__card">
         <p class="wwl-confirm__body" id="confirm-body">
@@ -67,6 +98,9 @@
       var refEl = document.getElementById("confirm-ref");
       var eyebrow = document.getElementById("confirm-eyebrow");
 
+      var sessionId = (q.get("session_id") || "").trim();
+      var hasCheckoutProof = sessionId.length > 10 || q.get("paid") === "1";
+
       if (cancelled) {
         document.title = "Checkout paused · Whispering Woods Luxe";
         title.textContent = "Checkout paused";
@@ -79,15 +113,31 @@
         lede.textContent = "Your estate experience is paid in full.";
         body.textContent =
           "Stripe will email your receipt. Our studio will be sending your estate day details. We can't wait to welcome you to the grounds.";
+      } else if (hasCheckoutProof) {
+        document.title = "Payment received · Whispering Woods Luxe";
+        title.textContent = "Payment received";
+        lede.textContent = "Your estate reservation is confirmed.";
+        body.textContent =
+          "Stripe will email your receipt. Our studio will be sending your estate day details. We can't wait to welcome you to the grounds.";
+      } else {
+        document.title = "Confirming payment · Whispering Woods Luxe";
+        title.textContent = "Confirming payment";
+        lede.textContent = "This page alone does not confirm payment.";
+        body.textContent =
+          "If you just paid, Stripe will email your receipt shortly. If you landed here without completing checkout, return to the estate site and open Secure my spot again.";
       }
 
       if (ref) {
         refEl.textContent = "Reference · " + ref;
         refEl.hidden = false;
         refEl.classList.remove("wwl-hidden");
+      } else if (sessionId) {
+        refEl.textContent = "Checkout reference · " + sessionId.slice(0, 24) + "…";
+        refEl.hidden = false;
+        refEl.classList.remove("wwl-hidden");
       }
 
-      if (!cancelled && typeof window.wwlMetaPurchase === "function") {
+      if (hasCheckoutProof && !cancelled && typeof window.wwlMetaPurchase === "function") {
         var paidFull = q.get("paid") === "full";
         try {
           window.wwlMetaPurchase({

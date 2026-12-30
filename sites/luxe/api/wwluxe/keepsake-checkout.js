@@ -1,15 +1,9 @@
-import { siteOriginFromRequest } from "../../sites/luxe/lib/wwluxe/stripe-catalog.mjs";
 import {
-  MMI_BRANDS,
-  MMI_STATEMENT_SUFFIX,
-  wwluxeKeepsakeSessionMetadata,
-} from "../../lib/mmi/stripe-metadata.mjs";
-import { stripeLineItemsForKeepsakeRows } from "../../lib/mmi/keepsake-checkout-lines.mjs";
-import {
-  wwlGuestCheckoutPromoParams,
-  wwlGuestCheckoutTaxAndAddressParams,
-  wwlStripeSecretFromEnv,
-} from "../../lib/mmi/stripe-guest-checkout.mjs";
+  assertAllowedRedirectUrl,
+  lineItemFromPayloadRow,
+  resolveSkuUnitCents,
+  siteOriginFromRequest,
+} from "../../lib/wwluxe/stripe-catalog.mjs";
 
 function flattenParams(obj, prefix = "") {
   const out = [];
@@ -75,12 +69,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "method_not_allowed" });
   }
 
-  const secret = wwlStripeSecretFromEnv();
+  const secret = process.env.STRIPE_SECRET_KEY || process.env.WWLUXE_STRIPE_SECRET_KEY;
   if (!secret) {
     return res.status(503).json({
       error: "stripe_not_configured",
-      hint:
-        "Set STRIPE_SECRET_KEY, WWLUXE_STRIPE_SECRET_KEY, or WWL_STRIPE_SECRET_KEY on Vercel",
+      hint: "Set STRIPE_SECRET_KEY or WWLUXE_STRIPE_SECRET_KEY on Vercel for /api/wwluxe/keepsake-checkout",
     });
   }
 
@@ -95,35 +88,87 @@ export default async function handler(req, res) {
   }
 
   const origin = siteOriginFromRequest(req);
-  const successUrl =
-    body.success_url ||
-    `${origin}/heirloom?checkout=success&session_id={CHECKOUT_SESSION_ID}`;
-  const cancelUrl = body.cancel_url || `${origin}/heirloom?checkout=cancelled`;
+  let successUrl;
+  let cancelUrl;
+  try {
+    successUrl = assertAllowedRedirectUrl(
+      body.success_url ||
+        `${origin}/heirloom?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
+      origin
+    );
+    cancelUrl = assertAllowedRedirectUrl(
+      body.cancel_url || `${origin}/heirloom?checkout=cancelled`,
+      origin
+    );
+  } catch (err) {
+    return res.status(400).json({ error: err.message || "invalid_redirect" });
+  }
 
   let lineItems;
+  let serverTotal = 0;
   try {
-    lineItems = stripeLineItemsForKeepsakeRows(body.lines, secret);
+    const seen = new Set();
+    lineItems = body.lines.map((row) => {
+      const sku = String(row.sku || "").trim();
+      if (!sku || seen.has(sku)) throw new Error(`duplicate_or_missing_sku:${sku}`);
+      seen.add(sku);
+      const unit = resolveSkuUnitCents(sku);
+      serverTotal += unit;
+      return lineItemFromPayloadRow(row);
+    });
   } catch (err) {
     return res.status(400).json({ error: err.message || "invalid_line" });
   }
 
-  const metadata = wwluxeKeepsakeSessionMetadata(body, contact);
+  const clientTotal = Number(body.total_cents);
+  if (Number.isFinite(clientTotal) && Math.round(clientTotal) !== serverTotal) {
+    return res.status(400).json({
+      error: "total_mismatch",
+      hint: "Server repriced from SKU catalog",
+    });
+  }
+
+  const metadata = {
+    wwluxe_source: body.source || "order_web",
+    wwluxe_email: String(contact.email).slice(0, 500),
+    wwluxe_name: String(contact.name).slice(0, 500),
+    wwluxe_senior: String(contact.senior || "").slice(0, 200),
+    wwluxe_ref: String(contact.ref || "").slice(0, 200),
+    wwluxe_cover: String(contact.cover || "").slice(0, 50),
+    wwluxe_mode: String(contact.mode || "").slice(0, 50),
+    wwluxe_terms: String(body.terms_version || "").slice(0, 50),
+  };
 
   try {
+    const seniorNote = contact.senior
+      ? ` for ${String(contact.senior).slice(0, 80)}`
+      : "";
     const session = await stripeCreateCheckoutSession(secret, {
       mode: "payment",
       line_items: lineItems,
-      ...wwlGuestCheckoutTaxAndAddressParams(),
-      ...wwlGuestCheckoutPromoParams(),
       success_url: successUrl,
       cancel_url: cancelUrl,
       customer_email: contact.email,
+      client_reference_id: contact.ref || undefined,
+      metadata,
       payment_intent_data: {
         metadata,
+        description: `Whispering Woods Luxe · Chalet reservation${seniorNote}`,
         receipt_email: contact.email,
-        statement_descriptor_suffix: MMI_STATEMENT_SUFFIX[MMI_BRANDS.WWLUXE],
       },
-      metadata,
+      custom_text: {
+        submit: {
+          message:
+            "Complete your reservation. Stripe will email your receipt. Our studio will follow up with your Chalet design consult.",
+        },
+        after_submit: {
+          message:
+            "Thank you. Your heirloom collection is in motion. We will reach out shortly with next steps from the Chalet atelier.",
+        },
+      },
+      allow_promotion_codes: false,
+      billing_address_collection: "auto",
+      phone_number_collection: { enabled: true },
     });
 
     return res.status(200).json({

@@ -3,114 +3,77 @@
  * Mirrors public/whispering-woods-luxe/assets/wwluxe-order.js retail prices
  */
 
-import {
-  MMI_BRANDS,
-  MMI_FULFILLMENT,
-  MMI_PRODUCT_LINES,
-  productMetadata,
-} from "../../../../lib/mmi/stripe-metadata.mjs";
-
 export const WWLUXE_SITE_ORIGIN =
   process.env.WWLUXE_SITE_ORIGIN || "https://whisperingwoodsluxe.com";
 
 /** @type {Record<string, { name: string; description?: string }>} */
+/** Authoritative unit prices (cents) — client payload amounts are ignored at checkout. */
+export const SKU_UNIT_CENTS = {
+  "WWL-CHALET-PREORDER-1420": 142000,
+  "WWL-ALBUM-HEIRLOOM-955": 95500,
+  "WWL-DIGITAL-395": 39500,
+  "WWL-FRAME-425": 42500,
+  "WWL-RETOUCH-7-195": 19500,
+  "WWL-UPGRADE-FINEART-395": 39500,
+  "WWL-MINI-PARENT-345": 34500,
+};
+
+const SPREAD_BUNDLE_CENTS = 25500;
+const SPREAD_UNIT_CENTS = 5500;
+const SPREAD_BUNDLE_QTY = 5;
+
+export function resolveSkuUnitCents(sku) {
+  const key = String(sku || "").trim();
+  if (SKU_UNIT_CENTS[key] != null) return SKU_UNIT_CENTS[key];
+  const bundle = /^WWL-SPREAD-5-255×(\d+)$/.exec(key);
+  if (bundle) {
+    const bundles = Math.max(0, parseInt(bundle[1], 10));
+    return bundles * SPREAD_BUNDLE_CENTS;
+  }
+  const single = /^WWL-SPREAD-1-55×(\d+)$/.exec(key);
+  if (single) {
+    const spreads = Math.max(0, parseInt(single[1], 10));
+    return spreads * SPREAD_UNIT_CENTS;
+  }
+  throw new Error(`unknown_sku:${key}`);
+}
+
 export const SKU_LABELS = {
   "WWL-CHALET-PREORDER-1420": {
-    name: "Whispering Woods Luxe · Chalet Collection · Pre-order only",
+    name: "Chalet Collection · Estate Reservation",
     description:
-      "Pre-order only · heirloom bundle · album · digital gallery · archival framed print 20×24",
+      "Whispering Woods Luxe heirloom album, digital gallery, and archival framed print",
   },
   "WWL-ALBUM-HEIRLOOM-955": {
-    name: "Whispering Woods Luxe · Heirloom Album 10×10",
-    description: "Handcrafted layflat album · 15 spreads · luxe leather default",
+    name: "Heirloom Album 10×10",
+    description: "Handcrafted layflat album · 15 spreads included",
   },
   "WWL-DIGITAL-395": {
-    name: "Whispering Woods Luxe · Digital Gallery",
+    name: "Digital Gallery",
     description: "Full-resolution downloads · private family gallery",
   },
   "WWL-FRAME-425": {
-    name: "Whispering Woods Luxe · Archival Framed Print 20×24",
+    name: "Archival Framed Print 20×24",
     description: "Museum-quality materials · ready to hang",
   },
   "WWL-RETOUCH-7-195": {
-    name: "Whispering Woods Luxe · Extra Retouches (7 images)",
+    name: "Extra Retouches · 7 images",
     description: "Editorial retouch beyond your estate gallery set",
   },
   "WWL-UPGRADE-FINEART-395": {
-    name: "Whispering Woods Luxe · Fine Art Paper Upgrade",
-    description: "Museum-grade cotton and giclée papers · album upgrade only",
+    name: "Fine Art Paper Upgrade",
+    description: "Museum-grade cotton and giclée papers",
   },
   "WWL-MINI-PARENT-345": {
-    name: "Whispering Woods Luxe · Parent Mini Heirloom 6×6",
+    name: "Parent Mini Keepsake 6×6",
     description: "Paired mini album for parent and senior",
   },
-  "WWL-SPREAD-1-55": {
-    name: "Whispering Woods Luxe · Additional album spread",
-    description: "One extra spread beyond 15 included in your heirloom album",
-  },
-  "WWL-SPREAD-5-255": {
-    name: "Whispering Woods Luxe · Additional spreads (5-pack)",
-    description: "Bundle of five extra album spreads beyond your included 15",
-  },
 };
-
-/** MMI taxonomy per keepsake SKU (evergreen — no mmi_event_key on product) */
-const SKU_MMI_TAXONOMY = {
-  "WWL-CHALET-PREORDER-1420": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.SERVICE,
-  },
-  "WWL-ALBUM-HEIRLOOM-955": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.SHIP,
-  },
-  "WWL-DIGITAL-395": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.DIGITAL,
-  },
-  "WWL-FRAME-425": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.SHIP,
-  },
-  "WWL-RETOUCH-7-195": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.DIGITAL,
-  },
-  "WWL-UPGRADE-FINEART-395": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.SERVICE,
-  },
-  "WWL-MINI-PARENT-345": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.SHIP,
-  },
-  "WWL-SPREAD-1-55": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.SERVICE,
-  },
-  "WWL-SPREAD-5-255": {
-    productLine: MMI_PRODUCT_LINES.HEIRLOOM,
-    fulfillment: MMI_FULFILLMENT.SERVICE,
-  },
-};
-
-function lineItemMetadata(sku) {
-  const tax = SKU_MMI_TAXONOMY[sku];
-  if (!tax) {
-    return { wwluxe_sku: sku };
-  }
-  return productMetadata({
-    internalSku: sku,
-    brand: MMI_BRANDS.WWLUXE,
-    productLine: tax.productLine,
-    fulfillment: tax.fulfillment,
-  });
-}
 
 export function lineItemFromPayloadRow(row) {
   const meta = SKU_LABELS[row.sku] || {};
   const name = row.label || meta.name || row.sku;
-  const amount = Number(row.amount_cents);
+  const amount = resolveSkuUnitCents(row.sku);
   if (!Number.isFinite(amount) || amount < 50) {
     throw new Error(`invalid_amount:${row.sku}`);
   }
@@ -121,11 +84,41 @@ export function lineItemFromPayloadRow(row) {
       product_data: {
         name,
         description: meta.description || undefined,
-        metadata: lineItemMetadata(row.sku),
+        metadata: { wwluxe_sku: row.sku },
       },
     },
     quantity: 1,
   };
+}
+
+const DEFAULT_REDIRECT_HOSTS = new Set([
+  "whisperingwoodsluxe.com",
+  "www.whisperingwoodsluxe.com",
+  "localhost",
+  "127.0.0.1",
+]);
+
+export function assertAllowedRedirectUrl(url, origin) {
+  const raw = String(url || "").trim();
+  if (!raw) throw new Error("missing_redirect_url");
+  let parsed;
+  try {
+    parsed = new URL(raw.replace("{CHECKOUT_SESSION_ID}", "cs_test_placeholder"));
+  } catch {
+    throw new Error("invalid_redirect_url");
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (!DEFAULT_REDIRECT_HOSTS.has(host)) {
+    const originHost = (() => {
+      try {
+        return new URL(origin).hostname.toLowerCase();
+      } catch {
+        return "";
+      }
+    })();
+    if (host !== originHost) throw new Error("redirect_host_not_allowed");
+  }
+  return raw;
 }
 
 export function siteOriginFromRequest(req) {

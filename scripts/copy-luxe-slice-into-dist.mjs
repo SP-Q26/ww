@@ -32,4 +32,25 @@ if (!fs.existsSync(dist)) {
 const sliceStatic = path.join(slicePublic, "whispering-woods-luxe");
 copyRecursive(sliceStatic, path.join(dist, "whispering-woods-luxe"));
 copyRecursive(sliceApi, distApi);
-console.log("copy-luxe-slice-into-dist: ok");
+
+/** Apex discoverability + favicons (sites/luxe/public root → dist root). */
+const apexNames = [
+  "favicon.svg",
+  "favicon.ico",
+  "apple-touch-icon.png",
+  "site.webmanifest",
+  "og-image.jpg",
+  "og-image.png",
+  "og-image.svg",
+  "robots.txt",
+  "llms.txt",
+  "sitemap.xml",
+];
+for (const name of apexNames) {
+  const from = path.join(slicePublic, name);
+  if (fs.existsSync(from)) fs.copyFileSync(from, path.join(dist, name));
+}
+const wellKnown = path.join(slicePublic, ".well-known");
+if (fs.existsSync(wellKnown)) copyRecursive(wellKnown, path.join(dist, ".well-known"));
+
+console.log("copy-luxe-slice-into-dist: ok (slice + apex icons/OG)");
