@@ -76,7 +76,7 @@
       requestAnimationFrame(function () {
         el.classList.add("is-wiping");
       });
-      var ms = prefersReduced() ? 480 : 1400;
+      var ms = prefersReduced() ? 520 : 1850;
       window.setTimeout(finish, ms);
     }
 

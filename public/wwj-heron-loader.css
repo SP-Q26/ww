@@ -34,13 +34,13 @@ html.wwj-loader-lock body {
 }
 
 #wwj-heron-loader.is-wiping .wwj-heron-loader__veil {
-  animation: wwj-heron-veil-wipe 1.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: wwj-heron-veil-wipe 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 #wwj-heron-loader .wwj-heron-loader__bird {
   position: absolute;
   top: 34vh;
-  left: -26vw;
+  left: 108vw;
   width: min(300px, 48vw);
   height: auto;
   z-index: 2;
@@ -55,7 +55,7 @@ html.wwj-loader-lock body {
 }
 
 #wwj-heron-loader.is-wiping .wwj-heron-loader__bird {
-  animation: wwj-heron-fly-wipe 1.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: wwj-heron-fly-wipe 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 #wwj-heron-loader .wwj-heron-loader__kicker {
@@ -74,14 +74,15 @@ html.wwj-loader-lock body {
   z-index: 3;
 }
 
+/* Right → left: bird leads; veil uncovers from the right in sync */
 @keyframes wwj-heron-fly-wipe {
   from {
-    left: -26vw;
-    transform: translateY(0);
+    left: 108vw;
+    transform: scaleX(-1) translateY(0);
   }
   to {
-    left: 112vw;
-    transform: translateY(-16px);
+    left: -28vw;
+    transform: scaleX(-1) translateY(-14px);
   }
 }
 
@@ -90,7 +91,7 @@ html.wwj-loader-lock body {
     clip-path: inset(0 0 0 0);
   }
   to {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(0 100% 0 0);
   }
 }
 
