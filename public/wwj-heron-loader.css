@@ -1,6 +1,10 @@
 /**
- * Heron wipe — full viewport over #app (appendChild last on body).
+ * Heron wipe — 3s full pass; loader must not leave scroll lock behind.
  */
+:root {
+  --wwj-heron-wipe-duration: 3s;
+}
+
 html.wwj-loader-lock,
 html.wwj-loader-lock body {
   overflow: hidden !important;
@@ -12,13 +16,23 @@ html.wwj-loader-lock body {
   z-index: 2147483646;
   pointer-events: auto;
   background: var(--wwj-color-pine-deep, #141f19);
+  --wwj-heron-wipe: var(--wwj-heron-wipe-duration);
+}
+
+#wwj-heron-loader.is-done,
+#wwj-heron-loader.is-teardown {
+  pointer-events: none !important;
+  touch-action: auto;
 }
 
 #wwj-heron-loader.is-done {
-  pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+#wwj-heron-loader.is-teardown {
+  display: none !important;
 }
 
 #wwj-heron-loader .wwj-heron-loader__veil {
@@ -27,17 +41,16 @@ html.wwj-loader-lock body {
   background: linear-gradient(165deg, #141f19 0%, #1e2d24 50%, #243529 100%);
   -webkit-clip-path: inset(0 0 0 0);
   clip-path: inset(0 0 0 0);
-  will-change: clip-path;
 }
 
 #wwj-heron-loader.is-wiping .wwj-heron-loader__veil {
-  animation: wwj-heron-veil-wipe 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: wwj-heron-veil-wipe var(--wwj-heron-wipe) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 #wwj-heron-loader .wwj-heron-loader__bird-wrap {
   position: absolute;
   top: 32vh;
-  left: 0;
+  left: 108vw;
   width: min(300px, 46vw);
   height: auto;
   z-index: 2;
@@ -53,7 +66,7 @@ html.wwj-loader-lock body {
 }
 
 #wwj-heron-loader.is-wiping .wwj-heron-loader__bird-wrap {
-  animation: wwj-heron-fly-wipe 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: wwj-heron-fly-wipe var(--wwj-heron-wipe) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 #wwj-heron-loader .wwj-heron-loader__kicker {
@@ -70,6 +83,7 @@ html.wwj-loader-lock body {
   color: #c49a5a;
   opacity: 0.88;
   z-index: 3;
+  pointer-events: none;
 }
 
 @keyframes wwj-heron-fly-wipe {
@@ -95,11 +109,14 @@ html.wwj-loader-lock body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --wwj-heron-wipe-duration: 0.5s;
+  }
   #wwj-heron-loader .wwj-heron-loader__bird-wrap {
     display: none;
   }
   #wwj-heron-loader.is-wiping .wwj-heron-loader__veil {
-    animation: wwj-heron-veil-fade 0.45s ease forwards;
+    animation: wwj-heron-veil-fade 0.5s ease forwards;
   }
   @keyframes wwj-heron-veil-fade {
     to {

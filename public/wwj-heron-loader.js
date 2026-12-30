@@ -1,13 +1,19 @@
 /**
- * Heron wipe — home only. Force: ?wwj_heron=1 · skip: ?wwj_heron=0
+ * Heron wipe — home only, 3s. Force: ?wwj_heron=1 · skip: ?wwj_heron=0
  */
 (function () {
   "use strict";
-  var KEY = "wwj-heron-loader-v3";
+  var WIPE_MS = 3000;
+  var FADE_MS = 420;
+  var WATCHDOG_MS = WIPE_MS + FADE_MS + 800;
+  var KEY = "wwj-heron-loader-v4";
   var HOME =
     location.pathname === "/" ||
     location.pathname === "/home" ||
     location.pathname === "/home/";
+
+  if (window.__wwjHeronLoaderInit) return;
+  window.__wwjHeronLoaderInit = true;
 
   function qs() {
     try {
@@ -36,18 +42,60 @@
     }
   }
 
+  function unlockScroll() {
+    document.documentElement.classList.remove("wwj-loader-lock");
+    document.body.classList.remove("wwj-loader-lock");
+    document.documentElement.style.removeProperty("overflow");
+    document.body.style.removeProperty("overflow");
+  }
+
+  function wipeMs() {
+    return prefersReduced() ? 500 : WIPE_MS;
+  }
+
   function onTop(el) {
     if (!el || !document.body) return;
     document.body.appendChild(el);
   }
 
+  function teardown(el) {
+    unlockScroll();
+    if (!el) return;
+    el.classList.add("is-teardown");
+    if (el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  function finish(el) {
+    if (!el || el.getAttribute("data-wwj-heron-done") === "1") return;
+    el.setAttribute("data-wwj-heron-done", "1");
+    el.classList.add("is-done");
+    el.removeAttribute("aria-busy");
+    unlockScroll();
+    try {
+      sessionStorage.setItem(KEY, "1");
+    } catch (e) {}
+    window.setTimeout(function () {
+      teardown(el);
+    }, FADE_MS);
+  }
+
   function mount() {
-    if (!shouldRun()) return;
+    if (!shouldRun()) {
+      unlockScroll();
+      return;
+    }
     if (!document.body) {
       window.setTimeout(mount, 16);
       return;
     }
-    if (document.getElementById("wwj-heron-loader")) return;
+
+    var existing = document.getElementById("wwj-heron-loader");
+    if (existing) {
+      if (existing.getAttribute("data-wwj-heron-done") === "1") {
+        teardown(existing);
+      }
+      return;
+    }
 
     document.documentElement.classList.add("wwj-loader-lock");
 
@@ -64,53 +112,44 @@
 
     onTop(el);
 
-    var birdWrap = el.querySelector(".wwj-heron-loader__bird-wrap");
     var img = el.querySelector(".wwj-heron-loader__bird");
     var started = false;
+    var watchdog = window.setTimeout(function () {
+      finish(el);
+    }, WATCHDOG_MS);
 
     function play() {
       if (started) return;
       started = true;
       onTop(el);
-      el.classList.add("is-ready");
       window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          el.classList.add("is-wiping");
-        });
+        el.classList.add("is-wiping");
       });
-      var ms = prefersReduced() ? 520 : 1900;
-      window.setTimeout(finish, ms);
-    }
-
-    function finish() {
-      el.classList.add("is-done");
-      el.removeAttribute("aria-busy");
-      try {
-        sessionStorage.setItem(KEY, "1");
-      } catch (e) {}
-      document.documentElement.classList.remove("wwj-loader-lock");
+      var total = wipeMs() + FADE_MS;
       window.setTimeout(function () {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      }, 400);
+        window.clearTimeout(watchdog);
+        finish(el);
+      }, total);
     }
 
-    if (prefersReduced()) {
-      play();
-      return;
-    }
-
-    if (birdWrap) birdWrap.classList.add("is-preclip");
     if (img && img.complete && img.naturalWidth > 0) {
       play();
     } else if (img) {
       img.addEventListener("load", play, { once: true });
       img.addEventListener("error", play, { once: true });
-      window.setTimeout(play, 600);
+      window.setTimeout(play, 700);
     } else {
       play();
     }
   }
 
-  mount();
-  window.addEventListener("load", mount);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  } else {
+    mount();
+  }
+
+  window.addEventListener("pageshow", function (ev) {
+    if (ev.persisted) unlockScroll();
+  });
 })();

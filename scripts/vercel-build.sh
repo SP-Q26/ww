@@ -34,6 +34,7 @@ node scripts/audit-wwj-ai-discoverability.mjs
 node scripts/audit-og-share.mjs
 node scripts/audit-wwj-meta-preview.mjs
 node scripts/audit-wwj-no-emdash.mjs
+node scripts/audit-wwj-heron-loader.mjs
 npm run build
 node scripts/ensure-wwj-public-in-dist.mjs
 node scripts/expand-wwj-article-meta.mjs
