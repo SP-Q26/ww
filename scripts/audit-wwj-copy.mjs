@@ -34,8 +34,11 @@ if (llms.includes("whisperingwoodsevents.com/api/dream-wedding")) {
   err("llms must not point contest POST at Events");
 } else ok("llms contest on Journal");
 
-if (head.includes("wwj-heron-loader")) err("remove heron loader from head (slow / disabled)");
-else ok("no heron loader");
+if (!head.includes("wwj-heron-loader.js")) err("head missing heron loader");
+else ok("heron loader in head");
+
+if (!head.includes('href="/images/Heron.gif"')) err("head must preload Heron.gif");
+else ok("heron preload");
 
 if (!head.includes("wwj-home-shell.js")) err("head missing home shell");
 else ok("home shell in head");

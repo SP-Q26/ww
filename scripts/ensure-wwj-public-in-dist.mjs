@@ -63,6 +63,12 @@ for (const name of staticNames) {
   }
 }
 
+const heronGif = path.join(dist, 'images', 'Heron.gif');
+if (!fs.existsSync(heronGif)) {
+  console.error('[wwj-static] missing dist/images/Heron.gif — commit public/images/Heron.gif');
+  process.exit(1);
+}
+
 const ogShare = path.join(dist, 'images', 'og-share-home.jpg');
 if (!fs.existsSync(ogShare)) {
   console.error('[wwj-static] missing dist/images/og-share-home.jpg — run brand:assets before build');

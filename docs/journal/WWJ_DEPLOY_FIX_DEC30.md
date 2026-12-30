@@ -14,7 +14,7 @@ curl -sS -o /dev/null -w '%{http_code}' https://www.whisperingwoodsweddings.com/
 curl -sS https://www.whisperingwoodsweddings.com/ | grep -o 'wwj-home-shell.js?v=[0-9]*'
 ```
 
-Home should show **`#wwj-contest-pin`** above `#ww-deck` · **no** heron loader.
+Home: **`#wwj-contest-pin`** above `#ww-deck` · **heron wipe** once per session (`?wwj_heron=1` to force).
 
 ## Head paste
 
