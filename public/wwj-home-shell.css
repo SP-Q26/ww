@@ -26,6 +26,14 @@
   background: linear-gradient(180deg, var(--wwj-color-gold), var(--wwj-color-sage, #8a9a86));
 }
 
+.wwj-contest-pin__emoji {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.12em;
+}
+
 .wwj-contest-pin__kicker {
   font-family: var(--wwj-font-kicker);
   font-size: 0.62rem;

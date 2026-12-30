@@ -63,7 +63,9 @@
     pin.setAttribute("aria-labelledby", "wwj-contest-pin-title");
 
     var cp = copy.contestPin;
+    var emoji = cp.emoji ? '<span class="wwj-contest-pin__emoji" aria-hidden="true">' + cp.emoji + "</span>" : "";
     pin.innerHTML =
+      emoji +
       '<p class="wwj-contest-pin__kicker">' +
       escapeHtml(cp.kicker || "") +
       "</p>" +
