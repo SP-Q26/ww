@@ -49,7 +49,7 @@ if echo "$CHANGED" | grep -qE '^scripts/vercel-should-build-ww\.sh$'; then
 fi
 
 EXPORT_RE='^(public/|src/|sites/|custom-code/|template\.html|index\.html|vite\.config|plugins-settings\.json|weweb-postcss|prerender/)'
-GATE_RE='^(package\.json|package-lock\.json|postbuild\.js|vercel\.json|scripts/ensure-package-scripts\.mjs|scripts/vercel-build\.sh|scripts/vercel-should-build-ww\.sh|docs/)'
+GATE_RE='^(package\.json|package-lock\.json|postbuild\.js|vercel\.json|scripts/|config/|docs/)'
 
 export_hit=0
 gate_only=1
