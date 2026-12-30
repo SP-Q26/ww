@@ -54,7 +54,7 @@ for (const post of posts) {
   const docTitle = `${title} · Whispering Woods Journal`;
   const canon = `${host}/p/${encodeURIComponent(slug)}`;
   const img = absImage(post.image || post.hero_image);
-  const imgAlt = `${title} — Whispering Woods Journal, Harvard IL`;
+  const imgAlt = `${title} · Whispering Woods Journal, Harvard IL`;
   const kwParts = [
     'whispering woods journal',
     'harvard il wedding',

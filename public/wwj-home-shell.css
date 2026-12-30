@@ -1,105 +1,85 @@
-/* Home shell — sticky contest note (outside #app) + hero polish */
+/* Home shell — pinned contest under wildlife ledger + hero polish */
 
-.wwj-contest-rail {
-  position: sticky;
-  top: 0;
-  z-index: var(--wwj-z-contest, 48);
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.5rem clamp(1rem, 3.5vw, 1.75rem);
-  background: rgba(249, 246, 240, 0.92);
-  border-bottom: 1px solid rgba(196, 154, 90, 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 1px 0 rgba(20, 31, 25, 0.04);
+.wwj-contest-pinned {
+  margin: 0.65rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(196, 154, 90, 0.22);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.78);
 }
 
-.wwj-contest-rail__inner {
-  max-width: 72rem;
-  margin: 0 auto;
+.wwj-contest-pinned__row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
+  align-items: flex-start;
+  gap: 0.5rem 0.85rem;
 }
 
-.wwj-contest-rail__emoji {
-  font-size: 1.25rem;
-  line-height: 1;
+.wwj-contest-pinned__emoji {
+  font-size: 1.1rem;
+  line-height: 1.2;
   flex-shrink: 0;
 }
 
-.wwj-contest-rail__copy {
-  flex: 1 1 14rem;
+.wwj-contest-pinned__text {
+  flex: 1 1 12rem;
   min-width: 0;
 }
 
-.wwj-contest-rail__kicker {
+.wwj-contest-pinned__kicker {
   margin: 0;
   font-family: var(--wwj-font-kicker, Montserrat, system-ui, sans-serif);
-  font-size: 0.58rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--wwj-color-gold, #c49a5a);
 }
 
-.wwj-contest-rail__title {
-  margin: 0.15rem 0 0;
+.wwj-contest-pinned__title {
+  margin: 0.1rem 0 0;
   font-family: var(--wwj-font-display, "Cormorant Garamond", Georgia, serif);
-  font-size: clamp(1rem, 2vw + 0.35rem, 1.2rem);
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.2;
   color: var(--wwj-color-pine, #2c3830);
 }
 
-.wwj-contest-rail__dek {
-  margin: 0.25rem 0 0;
+.wwj-contest-pinned__dek {
+  margin: 0.15rem 0 0;
   font-family: var(--wwj-font-body, Inter, system-ui, sans-serif);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 300;
-  line-height: 1.45;
+  line-height: 1.4;
   color: rgba(44, 38, 35, 0.82);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.wwj-contest-rail__actions {
+.wwj-contest-pinned__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 0.75rem;
+  gap: 0.45rem 0.65rem;
+  align-items: center;
   flex-shrink: 0;
 }
 
-.wwj-contest-rail__link {
+.wwj-contest-pinned__actions a {
   font-family: var(--wwj-font-kicker, Montserrat, system-ui, sans-serif);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
-  padding: 0.4rem 0.75rem;
-  border-radius: 2px;
-  border: 1px solid var(--wwj-color-pine, #2c3830);
   color: var(--wwj-color-pine, #2c3830);
-  background: transparent;
-  white-space: nowrap;
+  border-bottom: 1px solid rgba(196, 154, 90, 0.45);
+  padding-bottom: 1px;
 }
 
-.wwj-contest-rail__link--primary {
-  background: var(--wwj-color-pine, #2c3830);
-  color: var(--wwj-color-linen, #f9f6f0);
-  border-color: var(--wwj-color-pine, #2c3830);
+.wwj-contest-pinned__actions a:hover {
+  color: var(--wwj-color-gold, #c49a5a);
 }
 
-.wwj-contest-rail__link:hover {
-  opacity: 0.92;
-}
-
-/* Legacy pin inside app (if present) — hide to avoid duplicate */
-.wwj-site #wwj-contest-pin {
+#wwj-contest-rail,
+#wwj-contest-pin {
   display: none !important;
 }
 
@@ -115,14 +95,4 @@
   font-weight: 500 !important;
   line-height: 1.12 !important;
   color: var(--wwj-color-pine) !important;
-}
-
-@media (max-width: 640px) {
-  .wwj-contest-rail__dek {
-    display: none;
-  }
-  .wwj-contest-rail__actions {
-    width: 100%;
-    justify-content: flex-start;
-  }
 }

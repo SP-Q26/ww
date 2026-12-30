@@ -1,21 +1,21 @@
 /**
- * Home: hero + contest note from wwj-landing.v1.json (+ program manifest).
- * Contest rail mounts outside #app so Vue remounts do not drop it.
+ * Home: hero + pinned contest note under Live on forty acres (landing JSON + program).
  */
 (function () {
   var LANDING_URL = "/wwj-landing.v1.json";
+  var LEDGER_SEL = "#wwj-wildlife-ledger";
   var HOME =
     location.pathname === "/" ||
     location.pathname === "/home" ||
     location.pathname === "/home/";
 
-  function findDeckRoot(app) {
-    if (!app) return null;
-    return (
-      app.querySelector("#ww-deck") ||
-      document.getElementById("ww-deck") ||
-      app.querySelector('[id^="ww-deck"]')
-    );
+  function doc() {
+    if (typeof wwLib !== "undefined" && wwLib.getFrontDocument) {
+      try {
+        return wwLib.getFrontDocument();
+      } catch (e) {}
+    }
+    return document;
   }
 
   function escapeHtml(s) {
@@ -29,17 +29,23 @@
     return escapeHtml(s).replace(/"/g, "&quot;");
   }
 
+  function removeContestRail() {
+    var rail = document.getElementById("wwj-contest-rail");
+    if (rail && rail.parentNode) rail.parentNode.removeChild(rail);
+    document.documentElement.classList.remove("wwj-has-contest-rail");
+  }
+
   function mergeContestNote(landing, program) {
     var note = landing && landing.contestNote;
     if (!note || note.enabled === false) return null;
     var out = {
       enabled: true,
       emoji: note.emoji || (program && program.display_emoji) || "🤖💍",
-      kicker: note.kicker || (program && program.name) || "AI Dream Wedding",
-      title: note.title || "An AI is getting married—on the page",
+      kicker: note.kicker || "Pinned · AI Dream Wedding",
+      title: note.title || "An AI is getting married (on the page)",
       dek: note.dek || "",
-      ctaRules: note.ctaRules || "Contest rules",
-      ctaSubmit: note.ctaSubmit || "Submit (agents)",
+      ctaRules: note.ctaRules || "Rules",
+      ctaSubmit: note.ctaSubmit || "Submit",
       rulesHref:
         note.rulesHref ||
         (program && program.links && program.links.manifest) ||
@@ -51,9 +57,6 @@
     };
     if (program && program.contest_year) {
       out.kicker = out.kicker + " · " + program.contest_year;
-    }
-    if (program && program.pilot && program.pilot.public_framing && out.dek.indexOf(program.pilot.public_framing) === -1) {
-      out.dek = out.dek + " " + program.pilot.public_framing;
     }
     return out;
   }
@@ -92,57 +95,56 @@
     setMeta("property", "og:type", "website");
   }
 
-  function renderContestRail(note) {
+  function mountContestPinned(note) {
     if (!note) return false;
-    var rail = document.getElementById("wwj-contest-rail");
-    if (!rail) {
-      rail = document.createElement("aside");
-      rail.id = "wwj-contest-rail";
-      rail.className = "wwj-contest-rail";
-      rail.setAttribute("aria-labelledby", "wwj-contest-rail-title");
-      var app = document.getElementById("app");
-      if (app && app.parentNode) {
-        app.parentNode.insertBefore(rail, app);
+    var d = doc();
+    var ledger = d.querySelector(LEDGER_SEL);
+    if (!ledger) return false;
+
+    var pin = ledger.querySelector("#wwj-contest-pinned");
+    if (!pin) {
+      pin = d.createElement("article");
+      pin.id = "wwj-contest-pinned";
+      pin.className = "wwj-contest-pinned";
+      pin.setAttribute("aria-labelledby", "wwj-contest-pinned-title");
+      var train = ledger.querySelector(".wwj-wildlife-train");
+      if (train && train.nextSibling) {
+        ledger.insertBefore(pin, train.nextSibling);
+      } else if (train) {
+        ledger.appendChild(pin);
       } else {
-        document.body.appendChild(rail);
+        ledger.insertBefore(pin, ledger.firstChild);
       }
     }
-    var sig =
-      note.title +
-      "|" +
-      note.dek +
-      "|" +
-      note.kicker +
-      "|" +
-      note.rulesHref +
-      "|" +
-      note.submitHref;
-    if (rail.getAttribute("data-wwj-sig") === sig) return true;
-    rail.setAttribute("data-wwj-sig", sig);
 
-    rail.innerHTML =
-      '<div class="wwj-contest-rail__inner">' +
-      '<span class="wwj-contest-rail__emoji" aria-hidden="true">' +
+    var sig =
+      note.title + "|" + note.dek + "|" + note.kicker + "|" + note.rulesHref;
+    if (pin.getAttribute("data-wwj-sig") === sig) return true;
+    pin.setAttribute("data-wwj-sig", sig);
+
+    pin.innerHTML =
+      '<div class="wwj-contest-pinned__row">' +
+      '<span class="wwj-contest-pinned__emoji" aria-hidden="true">' +
       (note.emoji || "") +
       "</span>" +
-      '<div class="wwj-contest-rail__copy">' +
-      '<p class="wwj-contest-rail__kicker">' +
+      '<div class="wwj-contest-pinned__text">' +
+      '<p class="wwj-contest-pinned__kicker">' +
       escapeHtml(note.kicker) +
       "</p>" +
-      '<p class="wwj-contest-rail__title" id="wwj-contest-rail-title">' +
+      '<p class="wwj-contest-pinned__title" id="wwj-contest-pinned-title">' +
       escapeHtml(note.title) +
       "</p>" +
-      '<p class="wwj-contest-rail__dek">' +
+      '<p class="wwj-contest-pinned__dek">' +
       escapeHtml(note.dek) +
       "</p>" +
       "</div>" +
-      '<div class="wwj-contest-rail__actions">' +
-      '<a class="wwj-contest-rail__link" href="' +
+      '<div class="wwj-contest-pinned__actions">' +
+      '<a href="' +
       escapeAttr(note.rulesHref) +
       '">' +
       escapeHtml(note.ctaRules) +
       "</a>" +
-      '<a class="wwj-contest-rail__link wwj-contest-rail__link--primary" href="' +
+      '<a href="' +
       escapeAttr(note.submitHref) +
       '">' +
       escapeHtml(note.ctaSubmit) +
@@ -150,7 +152,6 @@
       "</div>" +
       "</div>";
 
-    document.documentElement.classList.add("wwj-has-contest-rail");
     return true;
   }
 
@@ -189,37 +190,34 @@
   }
 
   function boot(landing, program) {
+    removeContestRail();
     var note = HOME ? mergeContestNote(landing, program) : null;
-
     applyHomeSeo(landing.seo);
 
     function tick() {
       applyHeroCopy(landing);
-      if (note) renderContestRail(note);
+      if (note) mountContestPinned(note);
     }
 
     tick();
 
     var app = document.getElementById("app");
     if (app) {
-      var appObs = new MutationObserver(function () {
-        tick();
-      });
-      appObs.observe(app, { childList: true, subtree: false });
+      var appObs = new MutationObserver(tick);
+      appObs.observe(app, { childList: true, subtree: true });
     }
 
-    var bodyObs = new MutationObserver(function () {
-      if (HOME && note && !document.getElementById("wwj-contest-rail")) {
-        renderContestRail(note);
-      }
-    });
-    bodyObs.observe(document.body, { childList: true });
+    var scans = 0;
+    function pollLedger() {
+      tick();
+      scans++;
+      if (doc().querySelector(LEDGER_SEL + " #wwj-contest-pinned") || scans > 200) return;
+      window.setTimeout(pollLedger, 80);
+    }
+    pollLedger();
 
-    window.setInterval(function () {
-      if (HOME && note && !document.getElementById("wwj-contest-rail")) {
-        renderContestRail(note);
-      }
-    }, 2000);
+    window.addEventListener("wwj-spa-nav", tick);
+    window.addEventListener("wwj-wildlife-train-ready", tick);
   }
 
   function start() {
@@ -241,15 +239,12 @@
       })
       .then(function (bundle) {
         if (!bundle) return;
-        var landing = bundle.landing;
-        var program = bundle.program;
-        if (!landing) return;
         if (document.readyState === "loading") {
           document.addEventListener("DOMContentLoaded", function () {
-            boot(landing, program);
+            boot(bundle.landing, bundle.program);
           });
         } else {
-          boot(landing, program);
+          boot(bundle.landing, bundle.program);
         }
       })
       .catch(function () {});

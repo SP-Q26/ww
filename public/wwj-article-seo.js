@@ -61,7 +61,7 @@
     var desc = (post.dek || post.hook || '').trim();
     if (desc.length > 160) desc = desc.slice(0, 157) + '…';
     var canon = SITE + '/p/' + encodeURIComponent(post.slug || slugFromPath());
-    var imgAlt = headline + ' — Whispering Woods Journal, Harvard IL';
+    var imgAlt = headline + ' · Whispering Woods Journal, Harvard IL';
     document.title = title;
     setMeta('name', 'description', desc);
     setMeta('name', 'keywords', keywordsFor(post));

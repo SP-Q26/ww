@@ -51,8 +51,12 @@ else ok("home shell in head");
 if (!head.includes("wwj-build-stamp.js")) err("head missing build stamp");
 else ok("build stamp in head");
 
-if (!/not on whisperingwoodsevents/i.test(landing.contestNote.dek || "")) {
-  err("contest note should say intake is not on Events");
+if (landing.contestNote.placement !== "wildlife-ledger") {
+  err("contest note should mount under wildlife ledger");
+} else ok("contest placement");
+
+if (!/Journal only/i.test(landing.contestNote.dek || "")) {
+  err("contest note should say intake is Journal only");
 } else ok("contest lane copy");
 
 if (!discovery.home.keywords) err("discovery home.keywords missing");

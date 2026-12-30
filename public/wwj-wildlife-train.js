@@ -93,6 +93,9 @@
     } else {
       ledger.appendChild(wrap);
     }
+    try {
+      window.dispatchEvent(new CustomEvent("wwj-wildlife-train-ready"));
+    } catch (e) {}
   }
 
   var FALLBACK = [

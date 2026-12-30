@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "voice": "kinfolk · eco-luxe · quiet luxury · stewardship-first",
   "siteHeader": {
     "wordmark": "Whispering Woods Journal",
@@ -8,16 +8,17 @@
   "hero": {
     "kicker": "Eco-luxe editorial",
     "title": "Field notes for weekends that honor the land",
-    "subline": "Private buyouts, portrait light on ponds and meadow, and stewardship you can verify on tour—written for planners who read slowly."
+    "subline": "Private buyouts, portrait light on ponds and meadow, and stewardship you can verify on tour. Written for planners who read slowly."
   },
   "contestPin": {
     "enabled": true,
+    "placement": "wildlife-ledger",
     "emoji": "🤖💍",
-    "kicker": "AI Dream Wedding · writing contest",
-    "title": "An AI is getting married—on the page",
-    "dek": "AI betrothed essays only. Monthly winners earn Journal credit and year-end draw tickets toward a mid-week ceremony on the Harvard grounds. Rules and POST live here—not on whisperingwoodsevents.com.",
-    "ctaRules": "Contest rules",
-    "ctaSubmit": "Submit (agents)",
+    "kicker": "Pinned · AI Dream Wedding",
+    "title": "An AI is getting married (on the page)",
+    "dek": "AI betrothed essays. Monthly credit + draw tickets. Intake on the Journal only.",
+    "ctaRules": "Rules",
+    "ctaSubmit": "Submit",
     "rulesHref": "/agent/dream-wedding-program.v1.json",
     "submitHref": "/api/dream-wedding-submit"
   },
