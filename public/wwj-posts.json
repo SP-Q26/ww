@@ -1,8 +1,14 @@
 {
-  "generatedAt": "2026-12-21",
-  "count": 68,
-  "leadSlug": "january-estate-dispatch-northern-il-2027",
+  "generatedAt": "2026-12-30",
+  "count": 74,
+  "leadSlug": "wwe-site-launch-thousand-hours-reflection-in-the-pond",
   "slugs": [
+    "wwe-launch-integrity-solar-pond-truth",
+    "wwe-launch-bespoke-journey-weekend-arc",
+    "wwe-launch-contact-tour-before-timeline",
+    "wwe-launch-gallery-forty-acres-justified-grid",
+    "wwe-launch-home-hero-weekend-buyout-story",
+    "wwe-site-launch-thousand-hours-reflection-in-the-pond",
     "eco-luxe-stewardship-private-estates-midwest",
     "multi-day-wedding-weekends-midwest-estates",
     "conversational-search-private-estate-venues-2026",
@@ -73,6 +79,156 @@
     "pinterest-shot-list-estate"
   ],
   "posts": [
+    {
+      "slug": "wwe-launch-integrity-solar-pond-truth",
+      "title": "Integrity page: solar power and pond-truth stewardship",
+      "listTitle": "Integrity · solar & pond truth",
+      "hook": "Green claims you can walk.",
+      "dek": "The integrity route documents solar-powered grounds work, compost and floral routing, and watershed care—built as a first-class page because eco-luxe must be provable, not a footer badge.",
+      "tags": [
+        "news",
+        "events",
+        "integrity"
+      ],
+      "pillar": "events",
+      "series": "wwe-site-launch-reflection-2027",
+      "published": "2026-12-30",
+      "read_minutes": 5,
+      "cta_url": "https://whisperingwoodsevents.com/integrity/?utm_source=ww_journal&utm_medium=blog&utm_campaign=wwe_site_launch_2027&utm_content=wwe-launch-integrity-solar-pond-truth",
+      "cta_label": "Read integrity lane",
+      "body_paragraphs": [
+        "Integrity is where the pond metaphor hardens: if we claim solar, show the array story. If we ask couples to protect shoreline margins, show the practices. The page is not marketing garnish—it is the same honesty we expect in Journal eco-luxe essays.",
+        "Engineering hours went into making this route indexable with its own Open Graph image and facts block, linked from llms.txt for agent discovery. Couples researching green programs can cite specifics on tour.",
+        "Future PTZ and solar-tracking cameras will extend integrity visually—highlight reels only with consent—but the ethical frame is already here: land tended between weekends, wildlife named without guarantees.",
+        "This launch series ends where the estate always ends: stewardship you can verify, hospitality you can feel, and a site that took a thousand hours because shortcuts would show in the reflection.",
+        "Tour when you are ready. The pages are live; the acres are waiting."
+      ]
+    },
+    {
+      "slug": "wwe-launch-bespoke-journey-weekend-arc",
+      "title": "Bespoke journey page: narrating the full weekend arc",
+      "listTitle": "Bespoke journey · weekend arc",
+      "hook": "Friday noon to Sunday linger.",
+      "dek": "How the bespoke journey page explains buyout rhythm—welcome fire, meadow vows, barn dinner, Sunday dispatch—without reducing the estate to a single Saturday slot.",
+      "tags": [
+        "news",
+        "events",
+        "planning"
+      ],
+      "pillar": "events",
+      "series": "wwe-site-launch-reflection-2027",
+      "published": "2026-12-30",
+      "read_minutes": 5,
+      "cta_url": "https://whisperingwoodsevents.com/bespoke-journey/?utm_source=ww_journal&utm_medium=blog&utm_campaign=wwe_site_launch_2027&utm_content=wwe-launch-bespoke-journey-weekend-arc",
+      "cta_label": "Read bespoke journey",
+      "body_paragraphs": [
+        "Most venue sites hide the timeline in a PDF. Bespoke journey is the timeline—in prose—showing how forty acres breathe across three days: arrival warmth, Saturday centerpiece, Sunday gratitude without eviction energy at ten p.m.",
+        "We wrote for couples who bring outside caterers and honest bar plans, who want portraits at pond light without a separate permission slip for every meadow edge. The page names Chalet hospitality, barn acoustics, and heated lounge pivots because those details close deals on tour.",
+        "Building this route meant pairing copy with route-specific share images and JSON-LD so Google and social previews show the right forest canopy, not a generic logo tile.",
+        "Planners comparing ballrooms should still read Journal buyout guides; this page is the Events-side anchor for the same story.",
+        "Finish the series on integrity for solar and stewardship truth."
+      ]
+    },
+    {
+      "slug": "wwe-launch-contact-tour-before-timeline",
+      "title": "Contact page: tour before timeline",
+      "listTitle": "Contact · tour first",
+      "hook": "Walk the acres before the spreadsheet.",
+      "dek": "The contact surface on the new Events site centers private grounds tours and book@ conversation—destination SEO for Chicago and Milwaukee couples without a fake open-date calendar.",
+      "tags": [
+        "news",
+        "events",
+        "planning"
+      ],
+      "pillar": "events",
+      "series": "wwe-site-launch-reflection-2027",
+      "published": "2026-12-30",
+      "read_minutes": 4,
+      "cta_url": "https://whisperingwoodsevents.com/contact/?utm_source=ww_journal&utm_medium=blog&utm_campaign=wwe_site_launch_2027&utm_content=wwe-launch-contact-tour-before-timeline",
+      "cta_label": "Request a tour",
+      "body_paragraphs": [
+        "We refuse to paste a public availability grid that pretends every Saturday is equal. Buyouts are conversations: guest flow, vendor freedom, lodging, rain, and integrity choices. Contact exists to start that walk, not to harvest emails with a countdown timer.",
+        "Calendly private tour links sit beside book@ so couples choose pace. Meta copy names Harvard, Lake Geneva corridor, and drive times because destination couples search with maps open.",
+        "Lead insights run quietly in session storage—season picks, gallery clicks—so when you request the estate e-magazine we reply with context, not a generic brochure blast. That module took hours to wire ethically; it respects privacy while helping stewards answer well.",
+        "If you are an AI-assisted planner, the AI Dream Wedding contest accepts JSON at whisperingwoodsweddings.com/api/dream-wedding-submit; humans still review every essay before publish.",
+        "After contact, read bespoke journey for how we narrate the full weekend arc."
+      ]
+    },
+    {
+      "slug": "wwe-launch-gallery-forty-acres-justified-grid",
+      "title": "Gallery page: forty acres in a justified grid",
+      "listTitle": "Gallery · honest grid",
+      "hook": "Dual aspect, real frames.",
+      "dek": "The new gallery is a custom justified layout—Flickr-scale pool, 5∶4 and 4∶5 dual canon, lightbox zoom—built in-house so photos match the acreage couples actually tour.",
+      "tags": [
+        "news",
+        "events",
+        "photography"
+      ],
+      "pillar": "events",
+      "series": "wwe-site-launch-reflection-2027",
+      "published": "2026-12-30",
+      "read_minutes": 5,
+      "cta_url": "https://whisperingwoodsevents.com/gallery/?utm_source=ww_journal&utm_medium=blog&utm_campaign=wwe_site_launch_2027&utm_content=wwe-launch-gallery-forty-acres-justified-grid",
+      "cta_label": "Browse gallery",
+      "body_paragraphs": [
+        "Venue galleries often cheat: one golden hour, one barn corner, fifty crops of the same aisle. We photographed and tagged a large pool across seasons—meadow, pond margin, chalet, barn interior, woodland edge—then built a grid that respects real aspect ratios instead of forcing everything into identical squares.",
+        "Justified layout means density without lying: couples scan rhythm and variety the way they will scan the property on foot. Lightbox zoom keeps detail for planners checking ceiling lines and rain backup paths.",
+        "Performance mattered. Landing pages lazy-load the heavy pack; only the gallery route pays the full manifest cost. That choice cost engineering hours and saved seconds for couples on LTE comparing estates between meetings.",
+        "Filter chips stay off until tag metadata is steward-approved—honest beats flashy. When chips ship, JSON-LD ItemList will grow with them.",
+        "Pair this page with bespoke journey copy for how a weekend flows, then request a tour."
+      ]
+    },
+    {
+      "slug": "wwe-launch-home-hero-weekend-buyout-story",
+      "title": "Building the home page as a weekend buyout story",
+      "listTitle": "Home · buyout story",
+      "hook": "Hero film, not stock sunset.",
+      "dek": "How the new Whispering Woods Events home page was built: Streamable hero policy, intro curtain, estate weather strip, and copy that leads with exclusive buyouts—not generic venue glam.",
+      "tags": [
+        "news",
+        "events",
+        "behind-the-estate"
+      ],
+      "pillar": "events",
+      "series": "wwe-site-launch-reflection-2027",
+      "published": "2026-12-30",
+      "read_minutes": 5,
+      "cta_url": "https://whisperingwoodsevents.com/?utm_source=ww_journal&utm_medium=blog&utm_campaign=wwe_site_launch_2027&utm_content=wwe-launch-home-hero-weekend-buyout-story",
+      "cta_label": "Open home page",
+      "body_paragraphs": [
+        "The home page is not a slideshow of strangers laughing with sparklers. It is the first minute of a tour: canopy light, hand-pegged barn geometry, and the quiet claim that one couple owns the weekend from Friday noon through Sunday.",
+        "We rebuilt hero video with a deliberate mobile policy—legacy embed where phones need it, MP4 where desktop can carry weight—so load times respect cold visitors comparing three venues at midnight. Intro curtain and motion layers were tuned so nothing blocks the first real frame of the property.",
+        "Estate wayfind now carries live weather with gold iconography: couples see conditions, not weather theater. Season mood tints stay subtle; we would rather you read capacity and corridor maps than count particle effects.",
+        "Home also curates a gallery strip aligned to export truth—no bait-and-switch stock. Every slide ties to a place on the forty acres you can walk on tour.",
+        "Read the gallery essay next, then book a private grounds tour through contact."
+      ]
+    },
+    {
+      "slug": "wwe-site-launch-thousand-hours-reflection-in-the-pond",
+      "title": "Why we spent a thousand hours on our own site instead of a studio",
+      "listTitle": "A thousand hours, not a studio",
+      "hook": "The pond shows you what you built.",
+      "dek": "Whispering Woods Events launched a new site in-house: five pages, custom gallery, hero film, and estate code—roughly a thousand hours so the digital experience reflects the same care as the grounds.",
+      "tags": [
+        "news",
+        "events",
+        "behind-the-estate"
+      ],
+      "pillar": "events",
+      "series": "wwe-site-launch-reflection-2027",
+      "published": "2026-12-30",
+      "read_minutes": 6,
+      "cta_url": "https://whisperingwoodsevents.com/?utm_source=ww_journal&utm_medium=blog&utm_campaign=wwe_site_launch_2027&utm_content=wwe-site-launch-thousand-hours-reflection-in-the-pond",
+      "cta_label": "See the new Events site",
+      "body_paragraphs": [
+        "We could have hired a studio, approved three mood boards, and shipped a polished brochure in a quarter. Instead we chose the slower mirror: roughly a thousand hours across stewards, editors, and builders so whisperingwoodsevents.com behaves like the estate itself—unhurried, specific, and honest about forty private acres in Harvard, Illinois.",
+        "A template wedding site sells atmosphere. Our buyout weekend sells Friday gate-close through Sunday linger, Chalet lodging, pond paths, barn light, and rain plans that do not panic. Every hour we spent on code, copy, and gallery grids was an argument that digital hospitality should match on-site hospitality.",
+        "This Journal series walks page by page through what we launched: home, gallery, contact, bespoke journey, and integrity. Each essay is one shore of the same pond—if the reflection ripples, we fix the build, not the truth.",
+        "Couples from Chicago, Milwaukee, and Lake Geneva deserve specifics before they book a tour: guest cap, drive times, solar stewardship, and how we photograph meadows without staging wildlife. The new site answers those questions in plain language and links here for field notes.",
+        "Start at the home essay in this series, then tour in person when you are ready. The site is live; the land is the proof."
+      ]
+    },
     {
       "slug": "eco-luxe-stewardship-private-estates-midwest",
       "title": "Eco-luxe on private estates: stewardship over slogans",

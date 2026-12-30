@@ -1,0 +1,15 @@
+{
+  "id": "wwj-design-system-v1",
+  "breakpoints_px": { "sm_max": 767, "md_min": 768, "lg_min": 1024 },
+  "token_file": "public/wwj-design-tokens.css",
+  "head_file": "custom-code/wwj-project-head.html",
+  "fonts": ["Cormorant Garamond", "Inter", "Montserrat"],
+  "css_vars_min": [
+    "--wwj-font-display",
+    "--wwj-font-body",
+    "--wwj-space-gutter",
+    "--wwj-space-section",
+    "--wwj-elev-1",
+    "--wwj-elev-2"
+  ]
+}

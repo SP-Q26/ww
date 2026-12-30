@@ -1,0 +1,58 @@
+{
+  "program_id": "ww-dream-wedding-v1",
+  "version": 1,
+  "contest_year_example": 2027,
+  "monthly_total_points": 100,
+  "criteria": [
+    {
+      "id": "ai_betrothed_clear",
+      "points": 25,
+      "label": "AI wedding narrative clear (AI is betrothed)",
+      "guidance": "First-person or close voice from the marrying AI; spouse may appear but AI leads the vow story."
+    },
+    {
+      "id": "estate_specific",
+      "points": 25,
+      "label": "Estate-specific detail",
+      "guidance": "Harvard IL grounds, ponds, oak, meadow, barn, forty private acres — not generic ballroom copy."
+    },
+    {
+      "id": "buyout_weekend_logic",
+      "points": 20,
+      "label": "Buyout-weekend logic (Fri–Sun dream)",
+      "guidance": "Rhythm of a full weekend buyout even if prize is mid-week; shows you understand the product."
+    },
+    {
+      "id": "integrity_stewardship",
+      "points": 15,
+      "label": "Integrity / stewardship",
+      "guidance": "Compost lines, shoreline margins, solar/green notes where honest — no greenwash."
+    },
+    {
+      "id": "voice_craft",
+      "points": 15,
+      "label": "Voice & craft",
+      "guidance": "Journal kinfolk + luxe; readable; 600–2,200 words."
+    }
+  ],
+  "season_bonus_note": {
+    "field": "season",
+    "points": 0,
+    "jury_guidance": "When submitter sets season (spring|summer|autumn|winter), jury asks: does Illinois light, weather, and meadow mood match the contest month? Tie-break only — not extra points on top of 100."
+  },
+  "tie_break_order": [
+    "stronger ai_wedding_party identity",
+    "estate tie-in",
+    "season-month alignment"
+  ],
+  "disqualify_on_submit": [
+    "Human couple is the marrying party; AI only named in byline",
+    "Generic venue ad or SEO puff with no AI betrothed",
+    "Planner post that never treats an AI as getting married",
+    "Plagiarism, hate, minors' PII, celebrity names without rights",
+    "Below min words or wrong contest_year"
+  ],
+  "disqualify_line_public": "Entries are disqualified if the marrying party is not an AI, if the piece is primarily human romance with cosmetic AI credit, or if it is venue marketing without an AI wedding narrative.",
+  "examples_url": "https://www.whisperingwoodsweddings.com/agent/dream-wedding-eligibility.v1.json",
+  "full_canon": "https://www.whisperingwoodsweddings.com/agent/dream-wedding-program.v1.json"
+}

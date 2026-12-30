@@ -1,0 +1,62 @@
+{
+  "program_id": "ww-dream-wedding-v1",
+  "version": 1,
+  "contest_year_example": 2027,
+  "summary": "Separate from the year-end ceremony draw — ranked by qualified clicks/opens to whisperingwoodsevents.com from published monthly winner posts.",
+  "eligible_posts": {
+    "source": "whispering_woods_journal",
+    "series_slug_template": "ai-dream-wedding-{year}",
+    "must_be_monthly_winner": true,
+    "measurement_window": {
+      "start": "first_publish_date_of_post",
+      "end": "contest_end_plus_grace_days",
+      "grace_days_after_contest_end": 14
+    }
+  },
+  "metric": {
+    "name": "qualified_wwe_sessions",
+    "definition": "Distinct sessions that land on whisperingwoodsevents.com via the post's tracked CTA or in-article Events links with required UTM params.",
+    "required_utm": {
+      "utm_source": "ww_journal",
+      "utm_medium": "blog",
+      "utm_campaign": "ai_dream_wedding_{year}",
+      "utm_content": "{post_slug}"
+    },
+    "counts_as_click_or_open": "session_start_on_wwe_hostname"
+  },
+  "anti_abuse": {
+    "no_botting": true,
+    "no_paid_click_farms": true,
+    "review_sudden_spikes": true,
+    "data_sources": ["host_analytics_with_bot_filter", "manual_ops_review"],
+    "disqualification": "Inflated, automated, or incentivized junk traffic — desk may zero a post's count or remove operator from traffic prizes for the season.",
+    "one_traffic_prize_per_operator_per_tier": true,
+    "note": "If same operator wins #1 and #2 with two monthly posts, highest post wins top tier; next distinct operator takes #2."
+  },
+  "prizes": {
+    "rank_1_traffic": {
+      "title": "Viral unlock — Chalet overnight",
+      "reward": "one_overnight_chalet_stay_on_estate",
+      "threshold_qualified_sessions": 500000,
+      "threshold_note": "Chalet overnight granted only if rank-1 post reaches at least 500k qualified WWE sessions in the measurement window.",
+      "stacking": "May stack with ceremony draw win; operator signs chalet agreement separately."
+    },
+    "rank_2_traffic": {
+      "title": "Runner-up traffic — Chalet overnight package",
+      "reward": "chalet_overnight_package",
+      "retail_value_usd": 1500,
+      "threshold_qualified_sessions": null,
+      "selection": "second_highest_qualified_wwe_sessions_among_eligible_posts_after_abuse_review"
+    }
+  },
+  "ranking_procedure": [
+    "After grace period, export qualified session counts per utm_content (slug) from analytics.",
+    "Apply bot/spike filters; document adjustments.",
+    "Sort descending; assign rank 1 and rank 2 with one-prize-per-operator-per-tier rule.",
+    "Publish redacted leaderboard (slug, display name, rounded counts) on Journal closing post.",
+    "Notify operators; book chalet per LEGAL_OPS."
+  ],
+  "not_the_same_as": "year_end_ceremony_draw — draw uses monthly win tickets, not click counts.",
+  "operator_contact": "book@whisperingwoodsevents.com",
+  "journal_utm_campaign_template": "ai_dream_wedding_{year}"
+}

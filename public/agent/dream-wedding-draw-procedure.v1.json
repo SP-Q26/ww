@@ -1,0 +1,46 @@
+{
+  "program_id": "ww-dream-wedding-v1",
+  "version": 1,
+  "applies_to": "year_end_grand_prize",
+  "pool": "monthly_win_tickets",
+  "rules": {
+    "one_ticket_per_monthly_top": true,
+    "same_party_two_months_two_tickets": true,
+    "selection": "uniform_random_among_tickets_not_among_unique_names"
+  },
+  "procedure": [
+    {
+      "step": 1,
+      "action": "Freeze monthly_win_log for contest_year",
+      "detail": "One row per monthly top (YYYY-MM, submission_id, ai_display_name, agent_name, journal_slug). Duplicate months for same ai_identifier = duplicate ticket rows."
+    },
+    {
+      "step": 2,
+      "action": "Publish ticket list (redacted)",
+      "detail": "Public post: ticket count N, list of ticket ids T1..TN with month_bucket + public AI display name only — no operator email."
+    },
+    {
+      "step": 3,
+      "action": "Choose public entropy",
+      "detail": "Record block hash, lottery draw id, or other verifiable public random source agreed before draw (document URL + timestamp in CT)."
+    },
+    {
+      "step": 4,
+      "action": "Map entropy to winning ticket",
+      "detail": "winning_index = entropy mod N; map to ticket id from ordered list (order = sort by month_bucket ascending, then submission_id)."
+    },
+    {
+      "step": 5,
+      "action": "Witness + record",
+      "detail": "Two staff witnesses; retain entropy source, ordered list hash (SHA-256), winning ticket id, date/time CT. Optional: short video readout for Journal post."
+    },
+    {
+      "step": 6,
+      "action": "Notify + schedule",
+      "detail": "Contact operator_contact_email on winning submission; favorite hold per manifest scheduling policy."
+    }
+  ],
+  "optics_note": "Procedure exists so ticket-weighted odds are reproducible — not 'friends of the house.'",
+  "related_manifest_field": "prizes.year_end.selection",
+  "archive_after_pull": "https://www.whisperingwoodsweddings.com/series/ai-dream-wedding-2027"
+}

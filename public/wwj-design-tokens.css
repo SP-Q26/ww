@@ -1,0 +1,48 @@
+/**
+ * WW Journal · design tokens (fonts, breakpoints, spacing, elevation)
+ * Linked from custom-code/wwj-project-head.html
+ */
+:root {
+  --wwj-bp-sm-max: 767px;
+  --wwj-bp-md-min: 768px;
+  --wwj-bp-lg-min: 1024px;
+
+  --wwj-font-display: "Cormorant Garamond", Georgia, serif;
+  --wwj-font-body: "Inter", system-ui, sans-serif;
+  --wwj-font-kicker: "Montserrat", system-ui, sans-serif;
+
+  --wwj-color-pine: #1e2d24;
+  --wwj-color-pine-deep: #141f19;
+  --wwj-color-gold: #c49a5a;
+  --wwj-color-linen: #f9f6f0;
+
+  --wwj-space-gutter: 20px;
+  --wwj-space-section: 3.5rem;
+  --wwj-space-stack: 1.25rem;
+
+  --wwj-elev-1: 0 4px 14px rgba(20, 31, 25, 0.08);
+  --wwj-elev-2: 0 12px 32px rgba(20, 31, 25, 0.12);
+  --wwj-z-content: 1;
+  --wwj-z-rail: 40;
+  --wwj-z-overlay: 1000;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --wwj-space-gutter: 16px;
+    --wwj-space-section: clamp(2.5rem, 8vw, 3.25rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --wwj-space-gutter: 24px;
+    --wwj-space-section: 4rem;
+  }
+}
+
+body.wwj-site {
+  font-family: var(--wwj-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
