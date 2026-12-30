@@ -43,6 +43,11 @@ if echo "$CHANGED" | grep -qE '^(package-lock\.json|package\.json)$'; then
   exit 1
 fi
 
+if echo "$CHANGED" | grep -qE '^(public/wwj-|public/agent/|public/llms\.txt|custom-code/|api/)'; then
+  echo "ww-$PRODUCT: build (runtime / contest / head changed)"
+  exit 1
+fi
+
 if echo "$CHANGED" | grep -qE '^scripts/vercel-should-build-ww\.sh$'; then
   echo "ww-$PRODUCT: build (should-build gate changed)"
   exit 1

@@ -1,5 +1,5 @@
 /**
- * Home: hero/header copy + contest pin under hero (before #ww-deck).
+ * Home: hero copy + 🤖💍 contest pin directly above #ww-deck (sticky under hero scroll).
  */
 (function () {
   var COPY_URL = "/wwj-home-copy.v1.json";
@@ -8,25 +8,28 @@
     location.pathname === "/home" ||
     location.pathname === "/home/";
 
-  function qs(sel, root) {
-    return (root || document).querySelector(sel);
+  function findDeckRoot(app) {
+    if (!app) return null;
+    return (
+      app.querySelector("#ww-deck") ||
+      document.getElementById("ww-deck") ||
+      app.querySelector('[id^="ww-deck"]')
+    );
   }
 
-  function textNodesH1(app) {
-    if (!app) return [];
-    var list = app.querySelectorAll("h1");
-    return list.length ? list[0] : null;
+  function findHeroBlock(app) {
+    var h1 = app.querySelector("h1");
+    if (!h1) return null;
+    return h1.closest("section") || h1.parentElement;
   }
 
   function applyCopy(copy) {
     document.body.classList.add("wwj-site");
     var app = document.getElementById("app");
-    if (!app) return;
+    if (!app) return false;
 
-    var h1 = textNodesH1(app);
-    if (h1 && copy.hero && copy.hero.title) {
-      h1.textContent = copy.hero.title;
-    }
+    var h1 = app.querySelector("h1");
+    if (h1 && copy.hero && copy.hero.title) h1.textContent = copy.hero.title;
 
     if (copy.hero && copy.hero.subline) {
       var sub =
@@ -51,19 +54,20 @@
       });
     }
 
-    if (!HOME || !copy.contestPin) return;
-    if (document.getElementById("wwj-contest-pin")) return;
+    if (!HOME || !copy.contestPin) return true;
+    if (document.getElementById("wwj-contest-pin")) return true;
 
-    var anchor = document.getElementById("ww-deck");
-    var mount =
-      anchor && anchor.parentElement ? anchor.parentElement : app;
+    var deck = findDeckRoot(app);
+    var mount = deck && deck.parentNode ? deck.parentNode : app;
     var pin = document.createElement("aside");
     pin.id = "wwj-contest-pin";
     pin.className = "wwj-contest-pin";
     pin.setAttribute("aria-labelledby", "wwj-contest-pin-title");
 
     var cp = copy.contestPin;
-    var emoji = cp.emoji ? '<span class="wwj-contest-pin__emoji" aria-hidden="true">' + cp.emoji + "</span>" : "";
+    var emoji = cp.emoji
+      ? '<span class="wwj-contest-pin__emoji" aria-hidden="true">' + cp.emoji + "</span>"
+      : "";
     pin.innerHTML =
       emoji +
       '<p class="wwj-contest-pin__kicker">' +
@@ -88,11 +92,17 @@
       "</a>" +
       "</div>";
 
-    if (anchor && anchor.parentNode === mount) {
-      mount.insertBefore(pin, anchor);
+    if (deck && deck.parentNode === mount) {
+      mount.insertBefore(pin, deck);
     } else {
-      mount.insertBefore(pin, mount.firstChild);
+      var hero = findHeroBlock(app);
+      if (hero && hero.nextSibling) {
+        hero.parentNode.insertBefore(pin, hero.nextSibling);
+      } else {
+        app.insertBefore(pin, app.firstChild);
+      }
     }
+    return true;
   }
 
   function escapeHtml(s) {
@@ -106,31 +116,40 @@
     return escapeHtml(s).replace(/"/g, "&quot;");
   }
 
-  function boot() {
+  function boot(copy) {
+    var app = document.getElementById("app");
+    if (!app) return;
+
+    if (applyCopy(copy)) return;
+
+    var obs = new MutationObserver(function () {
+      if (applyCopy(copy)) obs.disconnect();
+    });
+    obs.observe(app, { childList: true, subtree: true });
+
+    setTimeout(function () {
+      obs.disconnect();
+      applyCopy(copy);
+    }, 25000);
+  }
+
+  function start() {
     fetch(COPY_URL, { credentials: "same-origin" })
       .then(function (r) {
         return r.ok ? r.json() : null;
       })
       .then(function (copy) {
-        if (!copy) copy = window.WWJ_HOME_COPY || null;
         if (!copy) return;
-
-        var tries = 0;
-        function tick() {
-          if (document.getElementById("app") && document.getElementById("app").children.length) {
-            applyCopy(copy);
-            return;
-          }
-          if (tries++ < 120) setTimeout(tick, 100);
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", function () {
+            boot(copy);
+          });
+        } else {
+          boot(copy);
         }
-        tick();
       })
       .catch(function () {});
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  start();
 })();

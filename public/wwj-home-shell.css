@@ -1,8 +1,11 @@
 /* Home shell — contest pin + header polish (git-injected) */
 
 .wwj-site #wwj-contest-pin {
+  position: sticky;
+  top: 0;
+  z-index: var(--wwj-z-contest, 48);
   max-width: 42rem;
-  margin: 0 auto var(--wwj-space-section, 3.5rem);
+  margin: 0 auto var(--wwj-space-stack, 1.25rem);
   padding: var(--wwj-space-lg, 2rem) var(--wwj-space-gutter, 20px);
   border: 1px solid rgba(196, 154, 90, 0.35);
   border-radius: 2px;
