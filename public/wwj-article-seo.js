@@ -41,23 +41,45 @@
     return SITE + (url.charAt(0) === '/' ? url : '/' + url);
   }
 
+  function keywordsFor(post) {
+    var parts = [
+      'whispering woods journal',
+      'harvard il wedding',
+      'private estate illinois',
+      'lake geneva weddings',
+    ];
+    if (post.pillar) parts.push(post.pillar);
+    if (post.tags && post.tags.length) parts = parts.concat(post.tags);
+    if (post.slug) parts.push(post.slug.replace(/-/g, ' '));
+    return parts.join(', ');
+  }
+
   function applyPost(post) {
     if (!post) return;
-    var title = (post.title || post.listTitle || 'Whispering Woods Journal') + ' · Whispering Woods Journal';
+    var headline = post.title || post.listTitle || 'Whispering Woods Journal';
+    var title = headline + ' · Whispering Woods Journal';
     var desc = (post.dek || post.hook || '').trim();
     if (desc.length > 160) desc = desc.slice(0, 157) + '…';
+    var canon = SITE + '/p/' + encodeURIComponent(post.slug || slugFromPath());
+    var imgAlt = headline + ' — Whispering Woods Journal, Harvard IL';
     document.title = title;
     setMeta('name', 'description', desc);
-    setMeta('property', 'og:title', post.title || post.listTitle || title);
+    setMeta('name', 'keywords', keywordsFor(post));
+    setMeta('property', 'og:title', headline);
     setMeta('property', 'og:description', desc);
     setMeta('property', 'og:type', 'article');
-    setMeta('name', 'twitter:title', post.title || post.listTitle || title);
+    setMeta('property', 'og:url', canon);
+    setMeta('property', 'og:site_name', 'Whispering Woods Journal');
+    setMeta('name', 'twitter:title', headline);
     setMeta('name', 'twitter:description', desc);
     setMeta('name', 'twitter:card', 'summary_large_image');
     var img = absImage(post.image || post.hero_image);
     setMeta('property', 'og:image', img);
     setMeta('property', 'og:image:secure_url', img);
+    setMeta('property', 'og:image:alt', imgAlt);
     setMeta('name', 'twitter:image', img);
+    var canonEl = document.getElementById('wwj-canonical');
+    if (canonEl) canonEl.setAttribute('href', canon);
   }
 
   function run() {

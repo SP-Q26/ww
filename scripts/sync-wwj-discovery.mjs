@@ -43,10 +43,15 @@ const twitterSiteLine = cfg.twitterSite
   ? `<meta name="twitter:site" content="${cfg.twitterSite}" />\n`
   : '';
 
+const keywordsLine = home.keywords
+  ? `<meta name="keywords" content="${escapeHtml(home.keywords)}" />\n`
+  : '';
+const ogAlt = home.ogImageAlt || 'Whispering Woods Journal — estate guides, Harvard IL';
+
 const discoveryBlock = `<!-- WWJ:discovery-static:start -->
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#141F19" />
-<meta property="og:site_name" content="${cfg.publisherName}" />
+${keywordsLine}<meta property="og:site_name" content="${cfg.publisherName}" />
 <meta property="og:locale" content="${cfg.locale}" />
 <meta property="og:url" content="${host}/" />
 <meta property="og:title" content="${escapeHtml(home.title)}" />
@@ -57,7 +62,7 @@ const discoveryBlock = `<!-- WWJ:discovery-static:start -->
 <meta property="og:image:type" content="${cfg.ogImageType}" />
 <meta property="og:image:width" content="${cfg.ogImageWidth}" />
 <meta property="og:image:height" content="${cfg.ogImageHeight}" />
-<meta property="og:image:alt" content="Whispering Woods Journal — private estate wedding guides, Harvard IL" />
+<meta property="og:image:alt" content="${escapeHtml(ogAlt)}" />
 <meta name="twitter:card" content="summary_large_image" />
 ${twitterSiteLine}<meta name="twitter:title" content="${escapeHtml(home.title)}" />
 <meta name="twitter:description" content="${escapeHtml(home.description)}" />

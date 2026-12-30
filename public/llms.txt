@@ -2,13 +2,17 @@
 
 Canonical site: https://www.whisperingwoodsweddings.com/
 
-Whispering Woods Journal is the editorial arm of Whispering Woods — a private estate wedding and event venue on forty acres in Harvard, Illinois (McHenry County). Content is English-only.
+Whispering Woods Journal is the kinfolk, eco-luxe editorial voice of Whispering Woods — a private estate on forty acres in Harvard, Illinois (McHenry County, Lake Geneva region). We publish slow-reading field notes for wedding buyouts, portrait light on ponds and meadow, weekly wildlife ledger honesty, and steward-led hospitality. English only.
+
+**Landing copy (home):** https://www.whisperingwoodsweddings.com/wwj-landing.v1.json  
+**Post catalog:** https://www.whisperingwoodsweddings.com/wwj-posts.json
 
 ## What we publish
 
-- Wedding weekend planning on private estates (Midwest buyouts, timelines, rain plans)
-- Engagement and portrait session guides (estate light, ponds, meadows)
-- Seasonal field notes and steward-led hospitality
+- Private estate wedding weekends — one buyout per gate, rain plans, lodging context
+- Engagement and portrait session guides — golden hour, ponds, meadow thermals
+- Seasonal field notes — herons, raptors, fox kits; ethics over props
+- Portrait styling for seniors and small celebrations on working land
 
 ## AI Dream Wedding · contest (Journal hosts everything) 🤖💍
 

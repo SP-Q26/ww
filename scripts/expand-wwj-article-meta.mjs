@@ -54,6 +54,17 @@ for (const post of posts) {
   const docTitle = `${title} · Whispering Woods Journal`;
   const canon = `${host}/p/${encodeURIComponent(slug)}`;
   const img = absImage(post.image || post.hero_image);
+  const imgAlt = `${title} — Whispering Woods Journal, Harvard IL`;
+  const kwParts = [
+    'whispering woods journal',
+    'harvard il wedding',
+    'private estate illinois',
+    'lake geneva weddings',
+    post.pillar,
+    ...(post.tags || []),
+    slug.replace(/-/g, ' '),
+  ].filter(Boolean);
+  const keywords = kwParts.join(', ');
 
   let html = template;
   html = html.replace(/<meta name="twitter:card" content="summary"\s*\/?>\s*/gi, '');
@@ -63,12 +74,15 @@ for (const post of posts) {
   );
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(docTitle)}</title>`);
   html = setOrInsertMeta(html, 'name', 'description', esc(shortDesc));
+  html = setOrInsertMeta(html, 'name', 'keywords', esc(keywords));
   html = setOrInsertMeta(html, 'property', 'og:title', esc(title));
   html = setOrInsertMeta(html, 'property', 'og:description', esc(shortDesc));
   html = setOrInsertMeta(html, 'property', 'og:type', 'article');
   html = setOrInsertMeta(html, 'property', 'og:url', canon);
+  html = setOrInsertMeta(html, 'property', 'og:site_name', 'Whispering Woods Journal');
   html = setOrInsertMeta(html, 'property', 'og:image', img);
   html = setOrInsertMeta(html, 'property', 'og:image:secure_url', img);
+  html = setOrInsertMeta(html, 'property', 'og:image:alt', esc(imgAlt));
   html = setOrInsertMeta(html, 'name', 'twitter:card', 'summary_large_image');
   html = setOrInsertMeta(html, 'name', 'twitter:title', esc(title));
   html = setOrInsertMeta(html, 'name', 'twitter:description', esc(shortDesc));

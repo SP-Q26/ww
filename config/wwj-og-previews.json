@@ -1,19 +1,19 @@
 {
   "host": "https://www.whisperingwoodsweddings.com",
-  "cacheVersion": "22",
+  "cacheVersion": "28",
   "default": {
     "image": "/images/og-share-home.jpg",
-    "imageAlt": "Whispering Woods Journal — private estate wedding guides, Harvard IL",
+    "imageAlt": "Whispering Woods Journal — kinfolk estate guides and field notes, Harvard IL",
     "twitterCard": "summary_large_image"
   },
   "routes": [
     {
       "path": "/",
       "image": "/images/og-share-home.jpg",
-      "ogTitle": "Whispering Woods Journal · Wedding & Estate Guides · Harvard, IL",
-      "ogDescription": "Editorial guides: field notes, wedding planning, engagement sessions, and portrait styling across forty private acres in Harvard, IL.",
-      "twitterTitle": "Whispering Woods Journal",
-      "twitterDescription": "Estate wedding & portrait guides · Harvard, IL · whisperingwoodsweddings.com"
+      "ogTitle": "Whispering Woods Journal · Field notes, estate guides & AI Dream Wedding · Harvard, IL",
+      "ogDescription": "Kinfolk eco-luxe editorial across forty private acres: wedding buyouts, portrait light, wildlife field notes, and the AI Dream Wedding contest—on the Journal.",
+      "twitterTitle": "Whispering Woods Journal · Harvard, IL",
+      "twitterDescription": "Field notes & estate guides · AI Dream Wedding contest · whisperingwoodsweddings.com"
     },
     {
       "pathPrefix": "/p/",

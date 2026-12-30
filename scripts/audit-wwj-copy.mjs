@@ -14,9 +14,10 @@ const ok = (m) => console.log(`OK ${m}`);
 const discovery = JSON.parse(
   readFileSync(join(ROOT, "config/wwj-discovery.json"), "utf8")
 );
-const homeCopy = JSON.parse(
-  readFileSync(join(ROOT, "config/wwj-home-copy.v1.json"), "utf8")
+const landing = JSON.parse(
+  readFileSync(join(ROOT, "config/wwj-landing.v1.json"), "utf8")
 );
+const homeCopy = landing;
 const head = readFileSync(join(ROOT, "custom-code/wwj-project-head.html"), "utf8");
 const llms = readFileSync(join(ROOT, "public/llms.txt"), "utf8");
 
@@ -27,8 +28,12 @@ if (!/Journal/.test(discovery.home.description) && !/contest/i.test(discovery.ho
   err("discovery description should mention Journal/contest");
 } else ok("discovery description");
 
-if (!homeCopy.contestPin?.title) err("home copy missing contest pin title");
-else ok("contest pin copy");
+if (!landing.contestNote?.title) err("landing missing contest note title");
+else ok("contest note copy");
+
+if (!readFileSync(join(ROOT, "public/wwj-landing.v1.json"), "utf8").includes("contestNote")) {
+  err("run sync-wwj-landing — public landing mirror missing");
+} else ok("landing json public mirror");
 
 if (llms.includes("whisperingwoodsevents.com/api/dream-wedding")) {
   err("llms must not point contest POST at Events");
@@ -46,9 +51,12 @@ else ok("home shell in head");
 if (!head.includes("wwj-build-stamp.js")) err("head missing build stamp");
 else ok("build stamp in head");
 
-if (!/not on the Events site/i.test(homeCopy.contestPin.dek || "")) {
-  err("contest pin should say intake is not on Events");
+if (!/not on whisperingwoodsevents/i.test(landing.contestNote.dek || "")) {
+  err("contest note should say intake is not on Events");
 } else ok("contest lane copy");
+
+if (!discovery.home.keywords) err("discovery home.keywords missing");
+else ok("discovery keywords");
 
 console.log(fail ? `\n${fail} failure(s)` : "\nPASS wwj-copy audit");
 process.exit(fail ? 1 : 0);

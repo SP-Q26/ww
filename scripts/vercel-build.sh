@@ -10,6 +10,7 @@ export NPM_CONFIG_PREFER_OFFLINE=true
 
 npm ci --no-progress
 node scripts/sync-wwj-icons.mjs
+node scripts/sync-wwj-landing.mjs
 bash scripts/sync-wwj-og-fonts.sh
 OG_JPG="public/images/og-share-home.jpg"
 if python3 -c "import PIL" 2>/dev/null; then

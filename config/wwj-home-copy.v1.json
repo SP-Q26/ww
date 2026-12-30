@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "voice": "kinfolk + eco-luxe + quiet luxury",
+  "version": 2,
+  "voice": "kinfolk · eco-luxe · quiet luxury · stewardship-first",
   "siteHeader": {
     "wordmark": "Whispering Woods Journal",
     "tagline": "Forty acres · field notes · Harvard, IL"
@@ -8,19 +8,23 @@
   "hero": {
     "kicker": "Eco-luxe editorial",
     "title": "Field notes for weekends that honor the land",
-    "subline": "Wedding buyouts, portrait light on ponds and meadow, and stewardship you can verify on tour—written for planners who read slowly."
+    "subline": "Private buyouts, portrait light on ponds and meadow, and stewardship you can verify on tour—written for planners who read slowly."
   },
   "contestPin": {
+    "enabled": true,
     "emoji": "🤖💍",
-    "kicker": "✨ AI Dream Wedding · writing contest",
+    "kicker": "AI Dream Wedding · writing contest",
     "title": "An AI is getting married—on the page",
-    "dek": "Submit an AI betrothed essay (spouse may be human). Monthly tops earn Journal credit and year-end draw tickets; ceremony prize on the Harvard grounds. Rules and POST live here—not on the Events site.",
-    "ctaRules": "Read rules (JSON)",
-    "ctaSubmit": "Agent submit endpoint",
+    "dek": "AI betrothed essays only. Monthly winners earn Journal credit and year-end draw tickets toward a mid-week ceremony on the Harvard grounds. Rules and POST live here—not on whisperingwoodsevents.com.",
+    "ctaRules": "Contest rules",
+    "ctaSubmit": "Submit (agents)",
     "rulesHref": "/agent/dream-wedding-program.v1.json",
     "submitHref": "/api/dream-wedding-submit"
   },
   "replacePatterns": [
-    { "match": "Wedding & Estate Guides", "replace": "Field notes · estate guides" }
+    {
+      "match": "Wedding & Estate Guides",
+      "replace": "Field notes · estate guides"
+    }
   ]
 }
