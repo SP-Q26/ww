@@ -46,6 +46,14 @@ const staticNames = [
   'favicon.svg',
   'apple-touch-icon.png',
 ];
+
+const dirCopies = ['images', 'agent'];
+for (const dir of dirCopies) {
+  const from = path.join(pub, dir);
+  if (!fs.existsSync(from)) continue;
+  fs.cpSync(from, path.join(dist, dir), { recursive: true, force: true });
+  copied += 1;
+}
 for (const name of staticNames) {
   const from = path.join(pub, name);
   const to = path.join(dist, name);
@@ -55,15 +63,7 @@ for (const name of staticNames) {
   }
 }
 
-const imagesDir = path.join(pub, 'images');
-const distImages = path.join(dist, 'images');
-if (fs.existsSync(imagesDir)) {
-  fs.mkdirSync(distImages, { recursive: true });
-  fs.cpSync(imagesDir, distImages, { recursive: true, force: true });
-  copied += 1;
-}
-
-const ogShare = path.join(distImages, 'og-share-home.jpg');
+const ogShare = path.join(dist, 'images', 'og-share-home.jpg');
 if (!fs.existsSync(ogShare)) {
   console.error('[wwj-static] missing dist/images/og-share-home.jpg — run brand:assets before build');
   process.exit(1);

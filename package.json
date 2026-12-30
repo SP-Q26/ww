@@ -30,6 +30,7 @@
     "audit:og-share": "node scripts/audit-og-share.mjs",
     "audit:meta-preview": "node scripts/audit-wwj-meta-preview.mjs",
     "audit:wwj-design-system": "node scripts/audit-wwj-design-system.mjs",
+    "audit:wwj-copy": "node scripts/audit-wwj-copy.mjs",
     "qa:discovery": "npm run icons:sync && npm run share:build && npm run sync:sitemap && npm run audit:og && npm run audit:ai-discoverability && npm run audit:og-share && npm run audit:meta-preview && npm run audit:wwj-design-system && npm run audit:wwj-design-system"
   },
   "dependencies": {

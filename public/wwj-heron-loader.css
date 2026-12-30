@@ -1,0 +1,102 @@
+/**
+ * Full-viewport heron wipe — adapted from WWE pond heron / Walk the Property card.
+ */
+html.wwj-loader-lock,
+html.wwj-loader-lock body {
+  overflow: hidden !important;
+}
+
+#wwj-heron-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  pointer-events: auto;
+  background: var(--wwj-color-pine-deep, #141f19);
+}
+
+#wwj-heron-loader.is-done {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#wwj-heron-loader .wwj-heron-loader__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    var(--wwj-color-pine-deep, #141f19) 0%,
+    var(--wwj-color-pine, #1e2d24) 48%,
+    #243529 100%
+  );
+  clip-path: inset(0 0 0 0);
+}
+
+#wwj-heron-loader.is-wiping .wwj-heron-loader__veil {
+  animation: wwj-heron-veil-wipe 1.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#wwj-heron-loader .wwj-heron-loader__bird {
+  position: absolute;
+  top: 36vh;
+  left: -24vw;
+  width: min(300px, 46vw);
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.38));
+  transform-origin: center bottom;
+  opacity: 0.96;
+}
+
+#wwj-heron-loader.is-wiping .wwj-heron-loader__bird {
+  animation: wwj-heron-fly-wipe 1.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#wwj-heron-loader .wwj-heron-loader__kicker {
+  position: absolute;
+  left: 50%;
+  bottom: 14vh;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--wwj-font-kicker, Montserrat, system-ui, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--wwj-color-gold, #c49a5a);
+  opacity: 0.88;
+}
+
+@keyframes wwj-heron-fly-wipe {
+  from {
+    left: -24vw;
+    transform: translateY(0);
+  }
+  to {
+    left: 108vw;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes wwj-heron-veil-wipe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wwj-heron-loader .wwj-heron-loader__bird {
+    display: none;
+  }
+  #wwj-heron-loader.is-wiping .wwj-heron-loader__veil {
+    animation: wwj-heron-veil-wipe-reduced 0.55s ease forwards;
+  }
+  @keyframes wwj-heron-veil-wipe-reduced {
+    to {
+      opacity: 0;
+    }
+  }
+}

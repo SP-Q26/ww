@@ -1,0 +1,112 @@
+/* Home shell — contest pin + header polish (git-injected) */
+
+.wwj-site #wwj-contest-pin {
+  max-width: 42rem;
+  margin: 0 auto var(--wwj-space-section, 3.5rem);
+  padding: var(--wwj-space-lg, 2rem) var(--wwj-space-gutter, 20px);
+  border: 1px solid rgba(196, 154, 90, 0.35);
+  border-radius: 2px;
+  background: linear-gradient(
+    145deg,
+    rgba(249, 246, 240, 0.97) 0%,
+    rgba(255, 255, 255, 0.92) 55%,
+    rgba(232, 236, 230, 0.55) 100%
+  );
+  box-shadow: var(--wwj-elev-2);
+  position: relative;
+}
+
+.wwj-site #wwj-contest-pin::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--wwj-color-gold), var(--wwj-color-sage, #8a9a86));
+}
+
+.wwj-contest-pin__kicker {
+  font-family: var(--wwj-font-kicker);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--wwj-color-gold);
+  margin: 0 0 0.65rem;
+}
+
+.wwj-contest-pin__title {
+  font-family: var(--wwj-font-display);
+  font-size: clamp(1.45rem, 3vw + 0.5rem, 1.85rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--wwj-color-pine);
+  margin: 0 0 0.75rem;
+}
+
+.wwj-contest-pin__dek {
+  font-family: var(--wwj-font-body);
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(44, 38, 35, 0.9);
+  margin: 0 0 1.25rem;
+}
+
+.wwj-contest-pin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.wwj-contest-pin__btn {
+  font-family: var(--wwj-font-kicker);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 2px;
+  border: 1px solid var(--wwj-color-pine);
+  color: var(--wwj-color-pine);
+  background: transparent;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wwj-contest-pin__btn--primary {
+  background: var(--wwj-color-pine);
+  color: var(--wwj-color-linen, #f9f6f0);
+  border-color: var(--wwj-color-pine);
+}
+
+.wwj-contest-pin__btn:hover {
+  box-shadow: var(--wwj-elev-1);
+}
+
+.wwj-contest-pin__btn--primary:hover {
+  background: var(--wwj-color-pine-deep);
+}
+
+.wwj-site .wwj-hero-kicker {
+  font-family: var(--wwj-font-kicker) !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: var(--wwj-color-gold) !important;
+}
+
+.wwj-site #app h1:first-of-type {
+  font-family: var(--wwj-font-display) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  color: var(--wwj-color-pine) !important;
+}
+
+@media (max-width: 767px) {
+  .wwj-site #wwj-contest-pin {
+    margin-left: var(--wwj-space-gutter);
+    margin-right: var(--wwj-space-gutter);
+    max-width: none;
+  }
+}

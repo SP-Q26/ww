@@ -1,7 +1,9 @@
 /**
  * WW Journal · design tokens (fonts, breakpoints, spacing, elevation)
- * Linked from custom-code/wwj-project-head.html
+ * Kinfolk + eco-luxe + quiet luxury
  */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Montserrat:wght@400;500&display=swap");
+
 :root {
   --wwj-bp-sm-max: 767px;
   --wwj-bp-md-min: 768px;
@@ -14,17 +16,21 @@
   --wwj-color-pine: #1e2d24;
   --wwj-color-pine-deep: #141f19;
   --wwj-color-gold: #c49a5a;
+  --wwj-color-sage: #8a9a86;
   --wwj-color-linen: #f9f6f0;
+  --wwj-color-bark: #2c2623;
 
   --wwj-space-gutter: 20px;
   --wwj-space-section: 3.5rem;
   --wwj-space-stack: 1.25rem;
+  --wwj-space-lg: 2rem;
 
   --wwj-elev-1: 0 4px 14px rgba(20, 31, 25, 0.08);
   --wwj-elev-2: 0 12px 32px rgba(20, 31, 25, 0.12);
+  --wwj-elev-3: 0 20px 48px rgba(20, 31, 25, 0.14);
+
+  --wwj-z-loader: 2147482000;
   --wwj-z-content: 1;
-  --wwj-z-rail: 40;
-  --wwj-z-overlay: 1000;
 }
 
 @media (max-width: 767px) {
@@ -37,12 +43,20 @@
 @media (min-width: 1024px) {
   :root {
     --wwj-space-gutter: 24px;
-    --wwj-space-section: 4rem;
+    --wwj-space-section: 4.25rem;
   }
 }
 
 body.wwj-site {
   font-family: var(--wwj-font-body);
+  font-weight: 300;
+  color: var(--wwj-color-bark);
+  background: var(--wwj-color-linen);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+body.wwj-site ::selection {
+  background: color-mix(in srgb, var(--wwj-color-gold) 35%, transparent);
+  color: var(--wwj-color-pine-deep);
 }
