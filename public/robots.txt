@@ -1,3 +1,23 @@
-User-agent:*
-Disallow:
+# Whispering Woods Luxe — https://whisperingwoodsluxe.com
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
 Sitemap: https://whisperingwoodsluxe.com/sitemap.xml

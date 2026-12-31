@@ -7,7 +7,8 @@ node scripts/sync-ww-cache-version.mjs
 node scripts/verify-ww-cache-version.mjs
 if [ -f sites/luxe/package.json ]; then
   echo "==> [vercel-build] sites/luxe icons + discovery assets"
-  (cd sites/luxe && if [ -f package-lock.json ]; then npm ci; else npm install; fi && npm run icons:sync)
+  (cd sites/luxe && (npm ci || npm install) && npm run icons:sync)
+  node scripts/sync-luxe-apex-to-public.mjs
 fi
 echo "==> [vercel-build] npm run build (vite + postbuild + luxe slice copy)"
 npm run build

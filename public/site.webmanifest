@@ -1,0 +1,20 @@
+{
+  "name": "Whispering Woods Luxe",
+  "short_name": "WW Luxe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141F19",
+  "theme_color": "#141F19",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
