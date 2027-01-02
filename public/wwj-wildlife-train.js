@@ -73,10 +73,11 @@
     viewport.className = "wwj-wildlife-train__viewport";
 
     var engine = document.createElement("div");
-    engine.className = "wwj-wildlife-train__engine";
-    engine.setAttribute("aria-hidden", "true");
+    engine.className = "wwj-wildlife-train__engine wwj-cue--live";
+    engine.setAttribute("role", "status");
     var dot = document.createElement("span");
     dot.className = "wwj-wildlife-train__engine-dot";
+    dot.setAttribute("aria-hidden", "true");
     engine.appendChild(dot);
     engine.appendChild(document.createTextNode("Live on forty acres"));
 

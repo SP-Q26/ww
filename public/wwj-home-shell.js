@@ -128,7 +128,7 @@
       (note.emoji || "") +
       "</span>" +
       '<div class="wwj-contest-pinned__text">' +
-      '<p class="wwj-contest-pinned__kicker">' +
+      '<p class="wwj-contest-pinned__kicker wwj-cue--secondary">' +
       escapeHtml(note.kicker) +
       "</p>" +
       '<p class="wwj-contest-pinned__title" id="wwj-contest-pinned-title">' +
